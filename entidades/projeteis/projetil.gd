@@ -5,6 +5,7 @@ extends Area2D
 @export var velocidade: float = 150
 @export var direcao: Vector2 = Vector2.UP
 @export var dano: int = 1
+@export var dano_projeteis: int = 1
 @export var destrutivel: bool = false
 @export var durabilidade: int = 1
 
@@ -25,7 +26,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	position += direcao.normalized() * velocidade * delta
 	
-func _acertar_alvo(alvo: Node) -> void:
+func _acertar_alvo(alvo: Node2D) -> void:
 	if _acertou:
 		return
 	
@@ -35,7 +36,7 @@ func _acertar_alvo(alvo: Node) -> void:
 		queue_free()
 	
 	if alvo.has_method(&"diminuir_durabilidade"):
-		alvo.diminuir_durabilidade(dano)
+		alvo.diminuir_durabilidade(dano_projeteis)
 
 func diminuir_durabilidade(_quantidade: int):
 	if _acertou or not destrutivel:

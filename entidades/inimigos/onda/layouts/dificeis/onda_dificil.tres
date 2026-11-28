@@ -13,4 +13,6 @@ paleta_inimigos = {
 "B": ExtResource("2_1h20t"),
 "V": ExtResource("3_tifsy")
 }
+intervalo_base_movimento = 0.5
+intervalo_disparo = 10.0
 metadata/_custom_type_script = "uid://bxrht81rvnn7j"

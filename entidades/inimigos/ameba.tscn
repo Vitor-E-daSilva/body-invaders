@@ -34,6 +34,7 @@ animations = [{
 collision_layer = 4
 collision_mask = 27
 script = ExtResource("1_aqsbk")
+valor_pontos = 300
 pode_atacar = true
 projetil = ExtResource("2_86b46")
 
@@ -48,5 +49,3 @@ sprite_frames = SubResource("SpriteFrames_kcoiq")
 animation = &"mover"
 frame = 1
 frame_progress = 0.4103351
-
-[connection signal="area_entered" from="." to="." method="_on_area_entered"]

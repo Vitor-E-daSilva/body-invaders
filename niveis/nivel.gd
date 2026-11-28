@@ -12,7 +12,7 @@ signal nivel_falho
 
 @export_group("Nivel")
 @export var maximo_ondas: float = 3
-@export var intervalo_base_disparo_jogador: int = 1
+@export var intervalo_base_disparo_jogador: float = 0.75
 @export var escala_intervalo_movimento: float = 0.9 # Escala para diminuir o intervalo de acordo com a onda
 @export var escala_intervalo_disparo: float = 0.9
 
@@ -106,7 +106,7 @@ func _pausar() -> void:
 ## Funções relacionadas a onda:
 # Spawn da onda
 func _spawnar_onda() -> void:
-	if _onda_atual >= maximo_ondas:
+	if _onda_atual > maximo_ondas:
 		nivel_concluido.emit()
 		return
 		 

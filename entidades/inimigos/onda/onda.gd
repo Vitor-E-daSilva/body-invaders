@@ -37,6 +37,10 @@ func _spawn_onda() -> void:
 		push_error("Layout de onda não encontrado")
 		return
 		
+	_direcao = 1
+	_inimigos_iniciais = 0
+	_inimigos_vivos = 0
+	
 	# Conta o número de colunas
 	_contador_linha = layout.formacao_linhas.size()
 	_contador_coluna = 0

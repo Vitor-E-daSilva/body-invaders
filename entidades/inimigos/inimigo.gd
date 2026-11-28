@@ -26,8 +26,9 @@ var _morto: bool = false
 func _ready() -> void:
 	_vida = vida_max
 	# Importante para lidar com projeteis
-	monitoring = false
+	monitoring = true
 	monitorable = true
+	body_entered.connect(_acertar_alvo)
 
 func tomar_dano(quantia : int) -> void:
 	if _morto:
@@ -77,3 +78,7 @@ func _morte() -> void:
 		sprite.animation_finished.connect(queue_free, CONNECT_ONE_SHOT)
 	else:
 		queue_free()
+
+func _acertar_alvo(alvo: CharacterBody2D) -> void:
+	if alvo.has_method(&"tomar_dano"):
+		alvo.tomar_dano(1)

@@ -3,6 +3,7 @@ extends Node
 
 signal nivel_concluido
 signal nivel_falho
+signal nivel_pausado
 
 ## Grupos de export ##
 @export_group("Layouts de onda")
@@ -36,7 +37,7 @@ signal nivel_falho
 ## Variaveis internas ##
 # Pontução:
 var _pontuacao: int = 0
-var _maior_pontuacao: int
+var _maior_pontuacao: int = Global.get_maior_pontuacao()
 # Onda:
 var _onda_atual: int = 1
 var _layout_anterior: LayoutOnda = null
@@ -58,6 +59,10 @@ var _margem_direita: int = 250
 
 ## Função de load do nivel ##
 func _ready() -> void:
+	# Canecta o script global
+	Global.maior_pontuacao_mudou.connect(_atualizar_maior_pontuacao)
+	Global.pontuacao_mudou.connect(_atualizar_pontuacao)
+	
 	# Separa o intervalo base do intervalo interno
 	_intervalo_disparo_jogador = intervalo_base_disparo_jogador
 	
@@ -88,26 +93,48 @@ func _ready() -> void:
 	jogador.jogador_morreu.connect(_derrota)
 	jogador.jogador_tomou_dano.connect(_jogador_perdeu_vida)
 	_vida_jogador = jogador.vida_max
+	_carregar_pontuacao()
 
-## Função de processo ##
+## Funções de processo do nivel ##
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("sair"):
 		_pausar()
 
-## Autoesplicativa
 func _pausar() -> void:
 	if not _pausado:
 		get_tree().paused = true
 		_pausado = true
-	else:
-		get_tree().paused = false
-		_pausado = false
+	nivel_pausado.emit()
+
+func _derrota() -> void:
+	Global.salvar_recordes()
+	Global.resetar()
+	_pausar()
+	nivel_falho.emit()
+
+func _vitoria() -> void:
+	Global.salvar_recordes()
+	Global.resetar()  
+	nivel_concluido.emit()
+
+func _carregar_pontuacao() -> void:
+	_maior_pontuacao = Global.get_maior_pontuacao()
+	_pontuacao = Global.get_pontuacao()
+	
+func _aumentar_pontuacao(_pontos: int) -> void:
+	Global.adicionar_pontos(_pontos)
+
+func _atualizar_pontuacao(_pontos: int) -> void:
+	_pontuacao = _pontos
+
+func _atualizar_maior_pontuacao(_pontos: int) -> void:
+	_maior_pontuacao = _pontos
 
 ## Funções relacionadas a onda:
 # Spawn da onda
 func _spawnar_onda() -> void:
 	if _onda_atual > maximo_ondas:
-		nivel_concluido.emit()
+		_vitoria()
 		return
 		 
 	var _media_ondas: float = maximo_ondas/3
@@ -246,12 +273,3 @@ func _restaurar_jogador() -> void:
 	jogador.vulneravel = true
 	jogador.pode_atacar = true
 	tempo_spawn_jogador.stop()
-
-## Funções de nivel
-func _derrota() -> void:
-	nivel_falho.emit()
-
-func _aumentar_pontuacao(_pontos: int) -> void:
-	_pontuacao += _pontos
-	if _pontuacao > _maior_pontuacao:
-		_maior_pontuacao = _pontuacao

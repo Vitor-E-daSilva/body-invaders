@@ -26,19 +26,23 @@ var _morto: bool = false
 func _ready() -> void:
 	_vida = vida_max
 	# Importante para lidar com projeteis
-	monitoring = false
+	monitoring = true
 	monitorable = true
+	body_entered.connect(_acertar_alvo)
 
 func tomar_dano(quantia : int) -> void:
 	if _morto:
 		return
 	
+	
 	_vida -= quantia
+	ControladorSom.tocar_sfx(ControladorSom.morte_inimigo)
 	if _vida > 0:
 		_flash_acerto()
 	else:
 		_morte()
 
+# Serve para manter animação de inimigos
 func avancar_frame_animacao() -> void:
 	if _morto or sprite.animation != &"mover":
 		return
@@ -53,10 +57,13 @@ func atacar() -> void:
 		return
 
 	var projetil_var: Node2D = projetil.instantiate()
-	projetil_var.top_level = true
-	projetil_var.global_position = marcador.global_position
-	add_child(projetil_var)
-
+	var container = get_tree().get_first_node_in_group("projeteis")
+	if container != null:
+		container.add_child(projetil_var)
+		projetil_var.global_position = marcador.global_position
+	ControladorSom.tocar_sfx(ControladorSom.disparo_inimigo)
+	
+# Usa uma tween para dar um flash básico de acerto
 func _flash_acerto() -> void:
 	var tween : Tween = create_tween()
 	sprite.modulate = Color(2.5,2.5,1.0)
@@ -74,3 +81,7 @@ func _morte() -> void:
 		sprite.animation_finished.connect(queue_free, CONNECT_ONE_SHOT)
 	else:
 		queue_free()
+
+func _acertar_alvo(alvo: CharacterBody2D) -> void:
+	if alvo.has_method(&"tomar_dano"):
+		alvo.tomar_dano(1)

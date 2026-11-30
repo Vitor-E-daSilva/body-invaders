@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bxfhglrqapc26"]
+
+[ext_resource type="Script" uid="uid://b15n01ufscgi0" path="res://entidades/projeteis/projetil.gd" id="1_2k6t7"]
+[ext_resource type="Texture2D" uid="uid://b14352qiuguq8" path="res://recursos/graficos/itens_projeteis/projetil_virus_novo.png" id="2_2k6t7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n3e6u"]
+
+[node name="ProjetilVirus" type="Area2D" unique_id=196451973]
+collision_layer = 32
+collision_mask = 26
+script = ExtResource("1_2k6t7")
+velocidade = 50.0
+direcao = Vector2(0, 1)
+destrutivel = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=104553109]
+texture = ExtResource("2_2k6t7")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=145395736]
+
+[node name="CollisaoProjetilVirus" type="CollisionShape2D" parent="." unique_id=1387261703]
+scale = Vector2(0.2, 0.4)
+shape = SubResource("RectangleShape2D_n3e6u")

@@ -3,11 +3,12 @@ extends Node2D
 
 signal onda_derotada
 signal onda_venceu
+signal adquiriu_pontos(pontos)
 
 # Variaveis gloabais da onda
 @export var layout: LayoutOnda
 @export var margem_esquerda: float = 10.0
-@export var margem_direita: float = 246.0
+@export var margem_direita: float = 240.0
 @export var canto_y: float = 360
 @export var intervalo_minimo_movimento: float = 0.05
 
@@ -29,7 +30,6 @@ var _atirador_anterior: InimigoBase
 func _ready() -> void:
 	tempo_movimento.timeout.connect(_parada_tempo_movimento)
 	tempo_disparo.timeout.connect(_parada_tempo_disparo)
-	_spawn_onda()
 
 # Spawna onda usando o recurso
 func _spawn_onda() -> void:
@@ -37,6 +37,10 @@ func _spawn_onda() -> void:
 		push_error("Layout de onda não encontrado")
 		return
 		
+	_direcao = 1
+	_inimigos_iniciais = 0
+	_inimigos_vivos = 0
+	
 	# Conta o número de colunas
 	_contador_linha = layout.formacao_linhas.size()
 	_contador_coluna = 0
@@ -46,9 +50,9 @@ func _spawn_onda() -> void:
 	# Ajusta a grid para spawnar os inimigos
 	_grid.clear()
 	for col: int in range(_contador_coluna):
-		var arry_colunas: Array[InimigoBase] = []
-		arry_colunas.resize(_contador_coluna)
-		_grid.append(arry_colunas)
+		var array_colunas: Array[InimigoBase] = []
+		array_colunas.resize(_contador_coluna)
+		_grid.append(array_colunas)
 	
 	for linha: int in range(_contador_linha):
 		var linha_str: String = layout.formacao_linhas[linha]
@@ -107,7 +111,7 @@ func _parada_tempo_movimento() -> void:
 			max_x = maxf(max_x, inimigo.global_position.x - inimigo.centro_largura)
 			max_y = maxf(max_y, inimigo.global_position.y)
 	
-	#Declara o omvimento e se ele alcançou uma das bordas
+	#Declara o movimento e se ele alcançou uma das bordas
 	var movimento: float = layout.distancia_movimento * _direcao
 	var acertou_direita: bool = _direcao > 0 and (max_x + movimento > margem_direita)
 	var acertou_esquerda: bool = _direcao < 0  and (min_x + movimento < margem_esquerda)
@@ -130,6 +134,7 @@ func _parada_tempo_movimento() -> void:
 		for linha: int in range(_contador_linha):
 			var inimigo: InimigoBase = _grid[coluna][linha]
 			if inimigo != null:
+	
 				inimigo.avancar_frame_animacao()
 
 # Lida com o timer de disparo
@@ -165,6 +170,8 @@ func _escolher_atirador(atiradores: Array[InimigoBase]) -> InimigoBase:
 func _inimigo_morreu(_inimigo: InimigoBase, _pontos: int, coluna: int, linha: int) -> void:
 	_grid[coluna][linha] = null
 	_inimigos_vivos -= 1
+	if _inimigo == _atirador_anterior:
+		_atirador_anterior = null
 	
 	if _inimigos_vivos <= 0:
 		tempo_movimento.stop()
@@ -172,5 +179,6 @@ func _inimigo_morreu(_inimigo: InimigoBase, _pontos: int, coluna: int, linha: in
 		onda_derotada.emit()
 		return
 	
+	adquiriu_pontos.emit(_pontos)
 	var media_restante: float = float(_inimigos_vivos) / float(_inimigos_iniciais)
 	tempo_movimento.wait_time  = maxf(intervalo_minimo_movimento, layout.intervalo_base_movimento * media_restante)

@@ -34,7 +34,9 @@ func tomar_dano(quantia : int) -> void:
 	if _morto:
 		return
 	
+	
 	_vida -= quantia
+	ControladorSom.tocar_sfx(ControladorSom.morte_inimigo)
 	if _vida > 0:
 		_flash_acerto()
 	else:
@@ -59,7 +61,8 @@ func atacar() -> void:
 	if container != null:
 		container.add_child(projetil_var)
 		projetil_var.global_position = marcador.global_position
-
+	ControladorSom.tocar_sfx(ControladorSom.disparo_inimigo)
+	
 # Usa uma tween para dar um flash básico de acerto
 func _flash_acerto() -> void:
 	var tween : Tween = create_tween()

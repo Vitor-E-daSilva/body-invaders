@@ -62,6 +62,7 @@ func _ready() -> void:
 	# Canecta o script global
 	Global.maior_pontuacao_mudou.connect(_atualizar_maior_pontuacao)
 	Global.pontuacao_mudou.connect(_atualizar_pontuacao)
+	ControladorSom.tocar_musica(ControladorSom.fase)
 	
 	# Separa o intervalo base do intervalo interno
 	_intervalo_disparo_jogador = intervalo_base_disparo_jogador
@@ -236,6 +237,8 @@ func _parada_tempo_disparo() -> void:
 # Captura vida do jogador
 func _jogador_perdeu_vida(_vida_restante: int) -> void:
 	_vida_jogador =_vida_restante
+	if _vida_jogador <= 1:
+		ControladorSom.tocar_musica(ControladorSom.ultima_vida)
 	_avancar_frame_animacao()
 	_respawnar_jogador()
 
@@ -255,6 +258,7 @@ func _respawnar_jogador() -> void:
 		return
 		
 	# Declara atributos
+	
 	var tween: Tween = create_tween()
 	jogador.vulneravel = false
 	jogador.pode_mover = false 
@@ -266,10 +270,11 @@ func _respawnar_jogador() -> void:
 	tempo_spawn_jogador.start()
 	tween.tween_property(jogador,"visible", true, 0.5)
 	tween.tween_property(jogador,"position",Vector2(135,320),0.5)
-
+	
 # Libera o jogador do estado de transe	
 func _restaurar_jogador() -> void:
 	jogador.pode_mover = true
 	jogador.vulneravel = true
 	jogador.pode_atacar = true
 	tempo_spawn_jogador.stop()
+	ControladorSom.tocar_sfx(ControladorSom.respawn_jogador)

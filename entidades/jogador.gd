@@ -61,6 +61,7 @@ func atacar() -> void:
 	projetil_var.top_level = true
 	projetil_var.global_position = marcador.global_position
 	add_child(projetil_var)
+	ControladorSom.tocar_sfx(ControladorSom.disparo_jogador)
 	jogador_atacou.emit()
 
 # Função para receber hits

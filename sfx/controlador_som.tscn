@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ddw86xc7y164l"]
+
+[ext_resource type="AudioStream" uid="uid://ddpag067cpsvl" path="res://recursos/som/0-menu.mp3" id="1_rnupp"]
+[ext_resource type="Script" uid="uid://cxchfb3rheqig" path="res://sfx/controlador_som.gd" id="1_yplgn"]
+[ext_resource type="AudioStream" uid="uid://dk2kj52o4jyrw" path="res://recursos/som/2-globulo_branco_morre.mp3" id="2_yplgn"]
+[ext_resource type="AudioStream" uid="uid://bygteh87fjyx7" path="res://recursos/som/3-inimigo_morre.mp3" id="3_84ov3"]
+[ext_resource type="AudioStream" uid="uid://cfjlb2ps0j8sl" path="res://recursos/som/4-player_revivendo.mp3" id="4_ymuco"]
+[ext_resource type="AudioStream" uid="uid://cfgfelw3fw1xw" path="res://recursos/som/5-tiro_player.mp3" id="5_kuftq"]
+[ext_resource type="AudioStream" uid="uid://ckwc1x7yqgxwi" path="res://recursos/som/6-tiro_inimigo.mp3" id="6_ihy03"]
+[ext_resource type="AudioStream" uid="uid://cmx5xfihdfj3m" path="res://recursos/som/7-musica_de_ultima_vida.mp3" id="7_kacrv"]
+[ext_resource type="AudioStream" uid="uid://b65ep212m8wwf" path="res://recursos/som/8-morte_final_do_player.mp3" id="8_sldd5"]
+[ext_resource type="AudioStream" uid="uid://blsr03h1f0utm" path="res://recursos/som/9-botoes.mp3" id="9_mxook"]
+[ext_resource type="AudioStream" uid="uid://r07lc1p1s2yb" path="res://recursos/som/1-fase_arcade.mp3" id="10_ibrmn"]
+
+[node name="ControladorSom" type="Node2D" unique_id=1774083901]
+script = ExtResource("1_yplgn")
+menu = ExtResource("1_rnupp")
+fase = ExtResource("10_ibrmn")
+dano_jogador = ExtResource("2_yplgn")
+morte_inimigo = ExtResource("3_84ov3")
+respawn_jogador = ExtResource("4_ymuco")
+disparo_jogador = ExtResource("5_kuftq")
+disparo_inimigo = ExtResource("6_ihy03")
+ultima_vida = ExtResource("7_kacrv")
+morte_jogador = ExtResource("8_sldd5")
+botoes = ExtResource("9_mxook")

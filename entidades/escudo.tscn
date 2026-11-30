@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://clgasoi703bcu"]
+
+[ext_resource type="Texture2D" uid="uid://cnbgmkja1bxsm" path="res://recursos/icon.svg" id="1_gam35"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5v6lt"]
+
+[node name="Escudo" type="Area2D" unique_id=1366418454]
+scale = Vector2(0.25, 0.25)
+
+[node name="SpriteEscudo" type="Sprite2D" parent="." unique_id=1992320230]
+modulate = Color(0.07058824, 0.9490196, 0.07058824, 1)
+texture = ExtResource("1_gam35")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329186907]
+scale = Vector2(0.25, 0.25)
+shape = SubResource("RectangleShape2D_5v6lt")

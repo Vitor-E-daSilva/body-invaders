@@ -52,6 +52,7 @@ func tocar_sfx(som: AudioStream) -> void:
 func tocar_musica(som: AudioStream):
 	if som == null:
 		return
+	_music_player.stop()
 	_music_player.stream = som
 	_music_player.play()
 	

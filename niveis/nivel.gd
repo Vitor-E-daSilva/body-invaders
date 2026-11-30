@@ -4,6 +4,7 @@ extends Node
 signal nivel_concluido
 signal nivel_falho
 signal nivel_pausado
+signal vida_jogador_mudou(nova_quantia: int)
 
 ## Grupos de export ##
 @export_group("Layouts de onda")
@@ -240,6 +241,7 @@ func _jogador_perdeu_vida(_vida_restante: int) -> void:
 	if _vida_jogador <= 1:
 		ControladorSom.tocar_musica(ControladorSom.ultima_vida)
 	_avancar_frame_animacao()
+	vida_jogador_mudou.emit(_vida_jogador)
 	_respawnar_jogador()
 
 # Animação de dano ao jogador	

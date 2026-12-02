@@ -34,6 +34,10 @@ func _iniciar_fases() -> void:
 func _abrir_configuracoes() -> void:
 	_cena_extra = cenas["config"].instantiate()
 	cena.add_child(_cena_extra)
-	
+	_cena_extra.voltar.connect(_focar_botao)
+
+func _focar_botao() -> void:
+	_tela_atual.focar_botao()
+
 func _sair() -> void:
 	get_tree().quit()

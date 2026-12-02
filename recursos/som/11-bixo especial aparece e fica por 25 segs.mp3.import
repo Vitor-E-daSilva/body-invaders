@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://btyuyx1upwjfw"
+path="res://.godot/imported/11-bixo especial aparece e fica por 25 segs.mp3-6a2f8e5140184f85fdf59f5354895311.mp3str"
+
+[deps]
+
+source_file="res://recursos/som/11-bixo especial aparece e fica por 25 segs.mp3"
+dest_files=["res://.godot/imported/11-bixo especial aparece e fica por 25 segs.mp3-6a2f8e5140184f85fdf59f5354895311.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

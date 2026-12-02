@@ -21,6 +21,7 @@ func _ready() -> void:
 	sair.grab_focus()
 	_atualizar_volume_musica(Global.get_config_musica())
 	_atualizar_volume_som(Global.get_config_som())
+	
 
 func _atualizar_volume_musica(quantidade: float) -> void:
 	_vol_atual_musica = quantidade

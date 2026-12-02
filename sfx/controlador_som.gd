@@ -14,6 +14,7 @@ const MENOR_TEMPO_TROCA_MS = 30
 @export var	ultima_vida: AudioStream = AudioStream.new()
 @export var	morte_jogador: AudioStream = AudioStream.new()
 @export var	botoes: AudioStream = AudioStream.new()
+@export var navegacao: AudioStream = AudioStream.new()
 
 var _opcoes: Array[AudioStreamPlayer] = []
 var _music_player: AudioStreamPlayer

@@ -59,6 +59,7 @@ offset_bottom = 166.0
 [node name="Volume" type="HSlider" parent="CanvasLayer/Control/VolumeMusica/ContainerVolume" unique_id=385456860]
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("3_htk4n")
 value = 100.0
 
 [node name="ContainerValor" type="MarginContainer" parent="CanvasLayer/Control/VolumeMusica" unique_id=660603290]
@@ -107,6 +108,7 @@ offset_bottom = 216.0
 [node name="Volume" type="HSlider" parent="CanvasLayer/Control/VolumeSom/ContainerVolume" unique_id=1785268659]
 layout_mode = 2
 size_flags_vertical = 4
+theme = ExtResource("3_htk4n")
 value = 100.0
 
 [node name="ContainerValor" type="MarginContainer" parent="CanvasLayer/Control/VolumeSom" unique_id=897185574]

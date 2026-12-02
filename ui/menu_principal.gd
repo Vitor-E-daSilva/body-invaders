@@ -12,11 +12,15 @@ signal sair
 func _ready() -> void:
 	botao_iniciar.grab_focus()
 	botao_iniciar.pressed.connect(_solicitar_inicio)
-
+	botao_config.pressed.connect(_abrir_configuracoes)
+	botao_sair.pressed.connect(_solicitar_saida)
 
 func _solicitar_inicio() -> void:
 	iniciar.emit()
+
+func _abrir_configuracoes() -> void:
+	opcoes.emit()
 	
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+
+func _solicitar_saida() -> void:
+	sair.emit()

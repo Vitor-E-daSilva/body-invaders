@@ -1,3 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://bt0v3xpw7d4qe"]
 
+[ext_resource type="FontFile" uid="uid://d3a4prle3a1f0" path="res://recursos/graficos/fontes/BitPotionExt.ttf" id="1_rkh5j"]
+
 [resource]
+default_font = ExtResource("1_rkh5j")
+/colors/red = Color(1, 0, 0, 1)

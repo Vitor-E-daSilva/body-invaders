@@ -76,6 +76,7 @@ func tomar_dano(quantia: int) -> void:
 		_morte()
 	
 	jogador_tomou_dano.emit(_vida)
+	Global.mudar_vida(_vida)
 
 func _flash_acerto() -> void:
 	var tween : Tween = create_tween()

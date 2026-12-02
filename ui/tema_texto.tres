@@ -4,3 +4,4 @@
 
 [resource]
 default_font = ExtResource("1_f6261")
+default_font_size = 12

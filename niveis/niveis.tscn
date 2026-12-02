@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://cmgqenmv7jctt" path="res://niveis/niveis.gd" id="1_p14m2"]
 [ext_resource type="PackedScene" uid="uid://depe7ixjm2kjs" path="res://ui/ui.tscn" id="2_7pued"]
+[ext_resource type="PackedScene" uid="uid://co6qrkq04crse" path="res://niveis/nivel1.tscn" id="2_dpfld"]
 
 [node name="Niveis" type="Node2D" unique_id=374019530]
 script = ExtResource("1_p14m2")
+niveis = Array[PackedScene]([ExtResource("2_dpfld")])
 
 [node name="UI" parent="." unique_id=189566022 instance=ExtResource("2_7pued")]
 

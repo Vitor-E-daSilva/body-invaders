@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://cjwg4tynjpif3" path="res://recursos/graficos/UI/ui_bar.jpeg" id="1_ks8t7"]
 [ext_resource type="Script" uid="uid://hf6ivj6cydny" path="res://ui/ui.gd" id="1_wl5ax"]
 [ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_wl5ax"]
+[ext_resource type="Texture2D" uid="uid://c87ckgtfgssds" path="res://recursos/graficos/UI/vida.png" id="4_tf0e0"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="4_vkava"]
 
 [node name="UI" type="Node2D" unique_id=189566022]
 
@@ -18,10 +20,15 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="HUD" type="Control" parent="CanvasLayerNivel/Control" unique_id=1530323304]
-anchors_preset = 0
-offset_right = 270.0
-offset_bottom = 45.0
-metadata/_edit_use_anchors_ = true
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -45.0
+offset_bottom = -45.0
+grow_horizontal = 2
+grow_vertical = 0
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayerNivel/Control/HUD" unique_id=1410055960]
 layout_mode = 0
@@ -52,11 +59,145 @@ text = "Pt:0"
 
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayerNivel/Control/HUD" unique_id=861429628]
 layout_mode = 0
-offset_left = 20.0
+offset_left = 22.0
 offset_top = 15.0
-offset_right = 68.0
+offset_right = 70.0
 offset_bottom = 30.0
 
 [node name="ContainerVida" type="HBoxContainer" parent="CanvasLayerNivel/Control/HUD/MarginContainer2" unique_id=1169558278]
 layout_mode = 2
 accessibility_region = true
+
+[node name="Vida1" type="TextureRect" parent="CanvasLayerNivel/Control/HUD/MarginContainer2/ContainerVida" unique_id=1568936951]
+layout_mode = 2
+texture = ExtResource("4_tf0e0")
+stretch_mode = 3
+
+[node name="Vida2" type="TextureRect" parent="CanvasLayerNivel/Control/HUD/MarginContainer2/ContainerVida" unique_id=399229501]
+layout_mode = 2
+texture = ExtResource("4_tf0e0")
+stretch_mode = 3
+
+[node name="Vida3" type="TextureRect" parent="CanvasLayerNivel/Control/HUD/MarginContainer2/ContainerVida" unique_id=307507875]
+layout_mode = 2
+texture = ExtResource("4_tf0e0")
+stretch_mode = 3
+
+[node name="GameOver" type="Control" parent="CanvasLayerNivel/Control" unique_id=948938688]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="TextureRect" parent="CanvasLayerNivel/Control/GameOver" unique_id=294705849]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayerNivel/Control/GameOver" unique_id=1154937266]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayerNivel/Control/GameOver/CenterContainer" unique_id=98003522]
+layout_mode = 2
+theme = ExtResource("2_wl5ax")
+theme_override_font_sizes/font_size = 30
+text = "Game Over
+"
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayerNivel/Control/GameOver" unique_id=384275963]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -21.5
+offset_top = -6.0
+offset_right = 21.5
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_wl5ax")
+
+[node name="LabelPontuacaoGM" type="Label" parent="CanvasLayerNivel/Control/GameOver/MarginContainer" unique_id=298424243]
+layout_mode = 2
+text = "Pontuacao: 0"
+horizontal_alignment = 1
+
+[node name="NivelConcluido" type="Control" parent="CanvasLayerNivel/Control" unique_id=1594647941]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Vitoria" type="Control" parent="CanvasLayerNivel/Control" unique_id=1284931673]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayerNivel/Control/Vitoria" unique_id=1952735826]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayerNivel/Control/Vitoria/CenterContainer" unique_id=605441462]
+layout_mode = 2
+theme = ExtResource("2_wl5ax")
+theme_override_font_sizes/font_size = 30
+text = "Vitória!"
+
+[node name="Menu" type="Control" parent="CanvasLayerNivel/Control" unique_id=885856459]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayerNivel/Control/Menu" unique_id=1191335386]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayerNivel/Control/Menu/CenterContainer" unique_id=1245519480]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayerNivel/Control/Menu/CenterContainer" unique_id=278177196]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1422288911]
+layout_mode = 2
+theme = ExtResource("4_vkava")
+text = "Continuar"
+
+[node name="Button2" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1778647153]
+layout_mode = 2
+theme = ExtResource("4_vkava")
+text = "Menu
+"

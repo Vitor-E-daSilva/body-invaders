@@ -2,6 +2,7 @@ extends Node
 
 signal pontuacao_mudou(nova_pontuacao)
 signal maior_pontuacao_mudou(nova_pontuacao)
+signal vida_mudou(nova_quantia)
 
 const SAVE_PATH: String = "user://save_file.cfg"
 const SECAO_RECORDES: String = "recordes"
@@ -44,3 +45,6 @@ func adicionar_pontos(pontos: int):
 func resetar():
 	_pontuacao = 0
 	pontuacao_mudou.emit(_pontuacao)
+
+func mudar_vida(_quantia: int) -> void:
+	vida_mudou.emit(_quantia)

@@ -1,0 +1,6 @@
+[gd_resource type="Theme" format=3 uid="uid://dwfj2at1rbmp5"]
+
+[ext_resource type="FontFile" uid="uid://d3a4prle3a1f0" path="res://recursos/graficos/fontes/BitPotionExt.ttf" id="1_f6261"]
+
+[resource]
+default_font = ExtResource("1_f6261")

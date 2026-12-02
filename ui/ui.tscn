@@ -1,3 +1,62 @@
 [gd_scene format=3 uid="uid://depe7ixjm2kjs"]
 
+[ext_resource type="Texture2D" uid="uid://cjwg4tynjpif3" path="res://recursos/graficos/UI/ui_bar.jpeg" id="1_ks8t7"]
+[ext_resource type="Script" uid="uid://hf6ivj6cydny" path="res://ui/ui.gd" id="1_wl5ax"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_wl5ax"]
+
 [node name="UI" type="Node2D" unique_id=189566022]
+
+[node name="CanvasLayerNivel" type="CanvasLayer" parent="." unique_id=14961163]
+script = ExtResource("1_wl5ax")
+
+[node name="Control" type="Control" parent="CanvasLayerNivel" unique_id=176044832]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HUD" type="Control" parent="CanvasLayerNivel/Control" unique_id=1530323304]
+anchors_preset = 0
+offset_right = 270.0
+offset_bottom = 45.0
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayerNivel/Control/HUD" unique_id=1410055960]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 45.0
+grow_horizontal = 2
+texture = ExtResource("1_ks8t7")
+stretch_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayerNivel/Control/HUD" unique_id=38085714]
+layout_mode = 0
+offset_left = 205.0
+offset_top = 15.0
+offset_right = 250.0
+offset_bottom = 30.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+offset_transform_position = Vector2(205, 0)
+metadata/_edit_use_anchors_ = true
+
+[node name="LabelPontos" type="Label" parent="CanvasLayerNivel/Control/HUD/MarginContainer" unique_id=1115294486]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("2_wl5ax")
+text = "Pt:0"
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayerNivel/Control/HUD" unique_id=861429628]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = 68.0
+offset_bottom = 30.0
+
+[node name="ContainerVida" type="HBoxContainer" parent="CanvasLayerNivel/Control/HUD/MarginContainer2" unique_id=1169558278]
+layout_mode = 2
+accessibility_region = true

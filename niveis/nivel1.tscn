@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://c2sw73dbjho17" path="res://entidades/inimigos/protozoario.tscn" id="6_i0vtr"]
 [ext_resource type="Texture2D" uid="uid://db36un3fph3mh" path="res://recursos/graficos/Background/2_vidas/cerebro_2.png" id="7_fspq8"]
 [ext_resource type="Texture2D" uid="uid://dnnhihrwqwu4a" path="res://recursos/graficos/Background/1_vida/cerebro_3.png" id="8_j7q31"]
+[ext_resource type="PackedScene" uid="uid://c8e4hvacx5ham" path="res://entidades/barreiras.tscn" id="12_bewi8"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_xp4qg"]
 animations = [{
@@ -40,7 +41,7 @@ inimigo_bonus = ExtResource("6_i0vtr")
 [node name="Projeteis" type="Node2D" parent="." unique_id=687819954 groups=["projeteis"]]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932662013]
-position = Vector2(135, 180)
+position = Vector2(136, 180)
 scale = Vector2(1.3, 1)
 sprite_frames = SubResource("SpriteFrames_xp4qg")
 
@@ -61,3 +62,5 @@ position = Vector2(0, 30)
 [node name="TimerBonusVida" type="Timer" parent="." unique_id=1611033159]
 
 [node name="TimerBonusMov" type="Timer" parent="." unique_id=340366015]
+
+[node name="Barreiras" parent="." unique_id=468152041 instance=ExtResource("12_bewi8")]

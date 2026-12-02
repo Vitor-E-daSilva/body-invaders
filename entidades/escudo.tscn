@@ -1,16 +1,24 @@
 [gd_scene format=3 uid="uid://clgasoi703bcu"]
 
-[ext_resource type="Texture2D" uid="uid://cnbgmkja1bxsm" path="res://recursos/icon.svg" id="1_gam35"]
+[ext_resource type="Script" uid="uid://dq8abufetd3dx" path="res://entidades/escudo.gd" id="1_akkvs"]
+[ext_resource type="Texture2D" uid="uid://bx85cuerftfau" path="res://recursos/barreira_direita.png" id="2_akkvs"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_5v6lt"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kwa88"]
+size = Vector2(544, 240)
 
 [node name="Escudo" type="Area2D" unique_id=1366418454]
+position = Vector2(-27, -13)
 scale = Vector2(0.25, 0.25)
+collision_layer = 16
+collision_mask = 44
+script = ExtResource("1_akkvs")
 
 [node name="SpriteEscudo" type="Sprite2D" parent="." unique_id=1992320230]
-modulate = Color(0.07058824, 0.9490196, 0.07058824, 1)
-texture = ExtResource("1_gam35")
+position = Vector2(372, 206)
+scale = Vector2(4.25, 3.1250002)
+texture = ExtResource("2_akkvs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1329186907]
+position = Vector2(372, 206)
 scale = Vector2(0.25, 0.25)
-shape = SubResource("RectangleShape2D_5v6lt")
+shape = SubResource("RectangleShape2D_kwa88")

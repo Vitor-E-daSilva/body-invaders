@@ -1,7 +1,7 @@
 class_name Escudo
 extends Area2D
 
-@export var vida_max: int = 4
+@export var vida_max: int = 10
 
 @onready var sprite: Sprite2D = $SpriteEscudo
 @onready var hitbox: CollisionShape2D = $CollisionShape2D

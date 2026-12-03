@@ -22,6 +22,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
 
 [node name="BG" type="TextureRect" parent="CanvasLayer/Control" unique_id=1730166752]
 layout_mode = 1
@@ -64,6 +66,7 @@ offset_bottom = 166.0
 [node name="Volume" type="HSlider" parent="CanvasLayer/Control/VolumeMusica/ContainerVolume" unique_id=385456860]
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
 theme = ExtResource("3_htk4n")
 max_value = 1.0
 step = 0.05
@@ -115,6 +118,7 @@ offset_bottom = 216.0
 [node name="Volume" type="HSlider" parent="CanvasLayer/Control/VolumeSom/ContainerVolume" unique_id=1785268659]
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
 theme = ExtResource("3_htk4n")
 max_value = 1.0
 step = 0.05
@@ -141,6 +145,7 @@ offset_bottom = 252.0
 
 [node name="Voltar" type="Button" parent="CanvasLayer/Control/ContainerBotao" unique_id=1328270196]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("3_htk4n")
 text = "Voltar
 "

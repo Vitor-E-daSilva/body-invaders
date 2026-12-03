@@ -11,16 +11,20 @@ signal sair
 
 @onready var nivel: Node = $Nivel
 @onready var ui: Node2D = $UI
+@onready var transicao: Timer =$Transicao
 
 var _nivel_atual: int = 1
 var _nivel_ativo: Node = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	self.process_mode = Node.PROCESS_MODE_PAUSABLE
 	ui.despausar.connect(_despausar)
 	ui.estatisticas.connect(_chamar_estatisticas)
 	ui.config.connect(_chamar_config)
 	ui.sair.connect(_sair)
+	
+	transicao.timeout.connect(_timer_transicao)
 	
 	_iniciar_nivel()
 
@@ -47,13 +51,25 @@ func _nivel_concluido() -> void:
 	if _nivel_atual > niveis.size():
 		vitoria.emit()
 	else:
-		_iniciar_nivel()
+		_chamar_transicao()
+
+func _chamar_transicao() -> void:
+	ui.chamar_transicao()
+	transicao.start()
+
+func _timer_transicao() -> void:
+	transicao.stop()
+	_iniciar_nivel()
+	ui.chamar_hud()
 
 func _derrota() -> void:
 	Global.salvar_recordes()
+	get_tree().paused = false
 	derrota.emit()
+	queue_free()
 	
 func _pausar() -> void:
+	Global.salvar_recordes()
 	ui.chamar_menu()
 
 func _despausar() -> void:

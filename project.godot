@@ -26,9 +26,9 @@ ControladorSom="*uid://ddw86xc7y164l"
 
 [display]
 
-window/size/viewport_width=270
+window/size/viewport_width=640
 window/size/viewport_height=360
-window/size/window_width_override=540
+window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"

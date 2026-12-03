@@ -45,6 +45,6 @@ func diminuir_durabilidade(_quantidade: int):
 	
 	if durabilidade <= 0:
 		_acertou = true
-		if direcao == Vector2.UP:
+		if direcao == Vector2.DOWN:
 			Global.atualizar_projeteis_destruidos()
 		queue_free()

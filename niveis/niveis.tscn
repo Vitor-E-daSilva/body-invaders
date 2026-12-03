@@ -11,3 +11,6 @@ niveis = Array[PackedScene]([ExtResource("2_dpfld")])
 [node name="UI" parent="." unique_id=189566022 instance=ExtResource("2_7pued")]
 
 [node name="Nivel" type="Node2D" parent="." unique_id=533934788]
+
+[node name="Transicao" type="Timer" parent="." unique_id=7347951]
+wait_time = 3.0

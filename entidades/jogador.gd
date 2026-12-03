@@ -88,5 +88,6 @@ func _morte() -> void:
 	hurtbox.set_deferred("Disabled", true)
 
 	# Emite o sinal de morte
+	Global.atualizar_mortes()
 	jogador_morreu.emit()
 	queue_free()

@@ -5,7 +5,7 @@
 [ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_wl5ax"]
 [ext_resource type="Texture2D" uid="uid://c87ckgtfgssds" path="res://recursos/graficos/UI/vida.png" id="4_tf0e0"]
 [ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="4_vkava"]
-[ext_resource type="Texture2D" uid="uid://bf5730evqxcso" path="res://recursos/graficos/menu/background_menu.png" id="5_obcwv"]
+[ext_resource type="Texture2D" uid="uid://bifr25vchhoa0" path="res://recursos/graficos/menu/tela_vitoria_transicao.png" id="5_bo1jx"]
 [ext_resource type="Texture2D" uid="uid://c06naojfywb6f" path="res://recursos/graficos/menu/caixa_pause.png" id="6_bo1jx"]
 
 [node name="UI" type="Node2D" unique_id=189566022]
@@ -20,6 +20,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="HUD" type="Control" parent="CanvasLayerNivel/Control" unique_id=1530323304]
 layout_mode = 1
@@ -111,7 +112,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("5_obcwv")
+texture = ExtResource("5_bo1jx")
 
 [node name="CenterContainer" type="CenterContainer" parent="CanvasLayerNivel/Control/Transicao" unique_id=1154937266]
 layout_mode = 1
@@ -194,21 +195,25 @@ layout_mode = 2
 
 [node name="ButtonContinuar" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1422288911]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("4_vkava")
 text = "Continuar"
 
 [node name="ButtonEstat" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1239502258]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("4_vkava")
 text = "Estatisticas"
 
 [node name="ButtonCfg" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1759174422]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("4_vkava")
 text = "Configuracoes"
 
 [node name="ButtonMenu" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1778647153]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("4_vkava")
 text = "Menu
 "

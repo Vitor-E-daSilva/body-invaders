@@ -9,6 +9,8 @@ signal sair
 @onready var container_vida: HBoxContainer = $CanvasLayerNivel/Control/HUD/MarginContainer2/ContainerVida
 @onready var label_pontuacao: Label = $CanvasLayerNivel/Control/HUD/MarginContainer/LabelPontos
 @onready var transicao: Control = $CanvasLayerNivel/Control/Transicao
+@onready var trans_pontuacao: Label = $CanvasLayerNivel/Control/Transicao/MarginContainer/LabelPontuacao
+@onready var trans_maior_pontuacao: Label = $CanvasLayerNivel/Control/Transicao/MarginContainer2/LabelMaiorPontuacao
 @onready var menu: Control = $CanvasLayerNivel/Control/Menu
 @onready var botao_continuar: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonContinuar
 @onready var botao_estat: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonEstat 
@@ -31,7 +33,8 @@ func _ready() -> void:
 	botao_sair.pressed.connect(_sair)
 	get_viewport().gui_focus_changed.connect(_foco_mudou)
 	chamar_hud()
-	
+
+
 func _atualizar_vida(quantia: int) -> void:
 	_vida_atual = quantia
 	var vida1 = container_vida.get_child(0)
@@ -57,12 +60,27 @@ func chamar_hud() -> void:
 func chamar_menu() -> void:
 	if is_instance_valid(_tela_atual):
 		_tela_atual.visible = false
-		_tela_atual.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
+		_tela_atual.process_mode = Node.PROCESS_MODE_DISABLED
 	
 	_tela_atual = menu
 	_tela_atual.visible = true
 	_tela_atual.process_mode = Node.PROCESS_MODE_ALWAYS
 	botao_continuar.grab_focus()
+
+func chamar_transicao() -> void:
+	if is_instance_valid(_tela_atual):
+		_tela_atual.visible = false
+		_tela_atual.process_mode = Node.PROCESS_MODE_DISABLED
+	
+	_tela_atual = transicao
+	trans_pontuacao.text = str("Pontuação: ",Global.get_pontuacao())
+	if Global.get_pontuacao() == Global.get_maior_pontuacao():
+		trans_maior_pontuacao.text = str("Maior Pontuação: ", Global.get_maior_pontuacao(), "(NOVA!)")
+	else:
+		trans_maior_pontuacao.text = str("Maior Pontuação: ", Global.get_maior_pontuacao())
+	
+	_tela_atual.visible = true
+	
 
 func focar_botao() -> void:
 	botao_continuar.grab_focus()

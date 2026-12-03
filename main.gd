@@ -8,6 +8,7 @@ var _tela_atual: Node = null
 var _cena_extra: Node = null
 
 func _ready() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	ControladorSom.alterar_volume("Musica", Global.get_config_musica())
 	ControladorSom.alterar_volume("SFX", Global.get_config_som())
 	_abrir_menu()
@@ -52,11 +53,23 @@ func _abrir_estatisticas() -> void:
 	_cena_extra.process_mode = Node.PROCESS_MODE_ALWAYS
 
 func _mostrar_tela_vitoria() -> void:
-	pass
+	if is_instance_valid(_tela_atual):
+		_tela_atual.queue_free()
+		cena.remove_child(_tela_atual)
+		
+	_tela_atual = cenas["vitoria"].instantiate()
+	cena.add_child(_tela_atual)
+	_tela_atual.sair.connect(_abrir_menu)	
 
 func _mostrar_game_over() -> void:
-	pass 
-	
+	if is_instance_valid(_tela_atual):
+		_tela_atual.queue_free()
+		cena.remove_child(_tela_atual)
+		
+	_tela_atual = cenas["gameover"].instantiate()
+	cena.add_child(_tela_atual)
+	_tela_atual.sair.connect(_abrir_menu)
+
 func _focar_botao() -> void:
 	_tela_atual.focar_botao()
 

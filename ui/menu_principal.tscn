@@ -17,6 +17,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=208009171]
 layout_mode = 1
@@ -69,6 +70,7 @@ layout_mode = 2
 [node name="ButtonIniciar" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer" unique_id=228330376]
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
 theme = ExtResource("2_iesyk")
 text = "Iniciar"
 icon_alignment = 1
@@ -79,6 +81,7 @@ layout_mode = 2
 [node name="ButtonEstatisticas" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer4" unique_id=86536340]
 layout_mode = 2
 size_flags_vertical = 4
+mouse_filter = 2
 theme = ExtResource("2_iesyk")
 text = "Estat."
 icon_alignment = 1
@@ -88,6 +91,7 @@ layout_mode = 2
 
 [node name="ButtonConfig" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer2" unique_id=469710352]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("2_iesyk")
 text = "Config."
 
@@ -96,6 +100,7 @@ layout_mode = 2
 
 [node name="ButtonSair" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer3" unique_id=2023556863]
 layout_mode = 2
+mouse_filter = 2
 theme = ExtResource("2_iesyk")
 text = "Sair
 "

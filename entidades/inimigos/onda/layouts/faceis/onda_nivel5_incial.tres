@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="LayoutOnda" format=3 uid="uid://bdg42w0be80uj"]
+
+[ext_resource type="PackedScene" uid="uid://dhaddthevv6a7" path="res://entidades/inimigos/ameba.tscn" id="1_edbif"]
+[ext_resource type="PackedScene" uid="uid://cy3qujxjxj43e" path="res://entidades/inimigos/bacteria.tscn" id="2_c3pnr"]
+[ext_resource type="PackedScene" uid="uid://dyoce1pbj2lrl" path="res://entidades/inimigos/virus.tscn" id="3_uqo88"]
+[ext_resource type="Script" uid="uid://bxrht81rvnn7j" path="res://entidades/inimigos/onda/layout_onda.gd" id="4_xsqrb"]
+
+[resource]
+script = ExtResource("4_xsqrb")
+formacao_linhas = Array[String](["VVVVVVVVVVV", "VVVVVVVVVVV", "VVVVVVVVVVV"])
+paleta_inimigos = {
+"A": ExtResource("1_edbif"),
+"B": ExtResource("2_c3pnr"),
+"V": ExtResource("3_uqo88")
+}
+intervalo_base_movimento = 1.5
+metadata/_custom_type_script = "uid://bxrht81rvnn7j"

@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://b1jnirv3hwfdw"]
+
+[ext_resource type="Script" uid="uid://2ox31o520txe" path="res://niveis/nivel.gd" id="1_q1hm1"]
+[ext_resource type="Script" uid="uid://bxrht81rvnn7j" path="res://entidades/inimigos/onda/layout_onda.gd" id="2_5kre3"]
+[ext_resource type="Resource" uid="uid://ndwqdjdc235a" path="res://entidades/inimigos/onda/layouts/medios/onda_nivel3_parte1.tres" id="3_q1hm1"]
+[ext_resource type="Resource" uid="uid://p8dwd147mn2" path="res://entidades/inimigos/onda/layouts/dificeis/onda_nivel3_parte2.tres" id="4_5kre3"]
+[ext_resource type="PackedScene" uid="uid://c2sw73dbjho17" path="res://entidades/inimigos/protozoario.tscn" id="5_r7cp7"]
+[ext_resource type="Texture2D" uid="uid://bmkyy01a2x8vp" path="res://recursos/pulmao (1).png" id="6_q1hm1"]
+[ext_resource type="Texture2D" uid="uid://0d75xyokdpmn" path="res://recursos/pulmao_2 (1).png" id="7_5kre3"]
+[ext_resource type="Texture2D" uid="uid://bmipvecnmumn3" path="res://recursos/pulmao_3 (1).png" id="8_yg7jr"]
+[ext_resource type="PackedScene" uid="uid://c0fk74my3dixv" path="res://entidades/jogador.tscn" id="9_igsyd"]
+[ext_resource type="PackedScene" uid="uid://cmvcwrqn6gast" path="res://entidades/inimigos/onda/onda.tscn" id="10_ppcqi"]
+[ext_resource type="PackedScene" uid="uid://c8e4hvacx5ham" path="res://entidades/barreiras.tscn" id="11_gmet8"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xp4qg"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_q1hm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_5kre3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_yg7jr")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Nivel3" type="Node2D" unique_id=351119694 groups=["projeteis"]]
+texture_filter = 1
+script = ExtResource("1_q1hm1")
+layouts_medios = Array[ExtResource("2_5kre3")]([ExtResource("3_q1hm1")])
+layouts_dificeis = Array[ExtResource("2_5kre3")]([ExtResource("4_5kre3")])
+maximo_ondas = 2.0
+inimigo_bonus = ExtResource("5_r7cp7")
+
+[node name="Projeteis" type="Node2D" parent="." unique_id=687819954 groups=["projeteis"]]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1932662013]
+position = Vector2(134.5, 180)
+scale = Vector2(1.011111, 1)
+sprite_frames = SubResource("SpriteFrames_xp4qg")
+
+[node name="Jogador" parent="." unique_id=887796295 instance=ExtResource("9_igsyd")]
+position = Vector2(135, 320)
+
+[node name="Onda" parent="." unique_id=330034239 instance=ExtResource("10_ppcqi")]
+position = Vector2(0, 30)
+
+[node name="TimerSpawn" type="Timer" parent="." unique_id=2068324258]
+
+[node name="TimerDisparo" type="Timer" parent="." unique_id=2006083330]
+
+[node name="TimerSpawnJogador" type="Timer" parent="." unique_id=910163027]
+
+[node name="TimerBonus" type="Timer" parent="." unique_id=1020835090]
+
+[node name="TimerBonusVida" type="Timer" parent="." unique_id=1611033159]
+
+[node name="TimerBonusMov" type="Timer" parent="." unique_id=340366015]
+
+[node name="Barreiras" parent="." unique_id=468152041 instance=ExtResource("11_gmet8")]

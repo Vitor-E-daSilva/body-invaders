@@ -30,12 +30,23 @@ func _iniciar_fases() -> void:
 	var _cena_escolhida = cenas["fases"].instantiate()
 	cena.add_child(_cena_escolhida)
 	_tela_atual = _cena_escolhida
-
+	_tela_atual.vitoria.connect(_mostrar_tela_vitoria)
+	_tela_atual.derrota.connect(_mostrar_game_over)
+	_tela_atual.opcoes.connect(_abrir_configuracoes)
+	_tela_atual.sair.connect(_abrir_menu)
+	
 func _abrir_configuracoes() -> void:
 	_cena_extra = cenas["config"].instantiate()
 	cena.add_child(_cena_extra)
 	_cena_extra.voltar.connect(_focar_botao)
+	_cena_extra.process_mode = Node.PROCESS_MODE_ALWAYS
 
+func _mostrar_tela_vitoria() -> void:
+	pass
+
+func _mostrar_game_over() -> void:
+	pass 
+	
 func _focar_botao() -> void:
 	_tela_atual.focar_botao()
 

@@ -2,18 +2,24 @@ extends Node2D
 
 signal vitoria
 signal derrota
+signal opcoes
+signal sair
 
 @export var niveis: Array[PackedScene]
 @export var sprite_vida: Image
 
-@onready var nivel: Node = $"Nivel"
-@onready var ui: Node2D = $"ui"
+@onready var nivel: Node = $Nivel
+@onready var ui: Node2D = $UI
 
 var _nivel_atual: int = 1
 var _nivel_ativo: Node = null
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	ui.despausar.connect(_despausar)
+	ui.config.connect(_chamar_config)
+	ui.sair.connect(_sair)
+	
 	_iniciar_nivel()
 
 func _iniciar_nivel() -> void:
@@ -40,7 +46,21 @@ func _nivel_concluido() -> void:
 		_iniciar_nivel()
 
 func _derrota() -> void:
-	pass
+	derrota.emit()
 	
 func _pausar() -> void:
-	pass
+	ui.chamar_menu()
+
+func _despausar() -> void:
+	_nivel_ativo._pausado = false
+	_nivel_ativo.get_tree().paused = false
+
+func _chamar_config() -> void:
+	opcoes.emit()
+	
+func focar_botao() -> void:
+	ui.focar_botao()
+
+func _sair() -> void:
+	get_tree().paused = false
+	sair.emit()

@@ -1,10 +1,17 @@
-extends CanvasLayer
+extends Node2D
 
-@onready var container_vida: HBoxContainer = $Control/HUD/MarginContainer2/ContainerVida
-@onready var label_pontuacao: Label = $Control/HUD/MarginContainer/LabelPontos
-@onready var gameover: Control = $Control/GameOver
-@onready var nivel_concluido: Control = $Control/NivelConcluido
-@onready var menu: Control = $Control/Menu
+signal despausar
+signal config
+signal sair
+
+@onready var hud: Control = $CanvasLayerNivel/Control/HUD
+@onready var container_vida: HBoxContainer = $CanvasLayerNivel/Control/HUD/MarginContainer2/ContainerVida
+@onready var label_pontuacao: Label = $CanvasLayerNivel/Control/HUD/MarginContainer/LabelPontos
+@onready var transicao: Control = $CanvasLayerNivel/Control/Transicao
+@onready var menu: Control = $CanvasLayerNivel/Control/Menu
+@onready var botao_continuar: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonContinuar
+@onready var botao_config: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonCfg
+@onready var botao_sair: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonMenu
 
 var _tela_atual: Control = null
 var _vida_atual: int = 3
@@ -15,7 +22,11 @@ func _ready() -> void:
 	Global.vida_mudou.connect(_atualizar_vida)
 	_atualizar_vida(_vida_atual)
 	_atualizar_pontuacao(_pontuacao_atual)
-
+	botao_continuar.pressed.connect(_despausar)
+	botao_config.pressed.connect(_abrir_configuracoes)
+	botao_sair.pressed.connect(_sair)
+	chamar_hud()
+	
 func _atualizar_vida(quantia: int) -> void:
 	_vida_atual = quantia
 	var vida1 = container_vida.get_child(0)
@@ -29,11 +40,34 @@ func _atualizar_pontuacao(quantidade: int) -> void:
 	_pontuacao_atual = quantidade
 	label_pontuacao.text = str("pt:", _pontuacao_atual)
 
-func chamar_menu() -> void:
+func chamar_hud() -> void:
 	if is_instance_valid(_tela_atual):
 		_tela_atual.visible = false
 		_tela_atual.process_mode = Node.PROCESS_MODE_DISABLED
-		_tela_atual = null
+		
+	_tela_atual = hud
+	_tela_atual.process_mode = Node.PROCESS_MODE_INHERIT
+	_tela_atual.visible = true
+	
+func chamar_menu() -> void:
+	if is_instance_valid(_tela_atual):
+		_tela_atual.visible = false
+		_tela_atual.process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 	
 	_tela_atual = menu
-	_tela_atual.process_mode = Node.PROCESS_MODE_INHERIT
+	_tela_atual.visible = true
+	_tela_atual.process_mode = Node.PROCESS_MODE_ALWAYS
+	botao_continuar.grab_focus()
+
+func focar_botao() -> void:
+	botao_continuar.grab_focus()
+	
+func _despausar() -> void:
+	chamar_hud()
+	despausar.emit()
+
+func _abrir_configuracoes() -> void:
+	config.emit()
+	
+func _sair() -> void:
+	sair.emit()

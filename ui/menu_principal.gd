@@ -1,10 +1,12 @@
 extends Node2D
 
 signal iniciar
+signal estatisticas
 signal opcoes
 signal sair
 
 @onready var botao_iniciar: Button = $CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer/ButtonIniciar
+@onready var botao_estat: Button = $CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer4/ButtonEstatisticas
 @onready var botao_config: Button = $CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer2/ButtonConfig
 @onready var botao_sair: Button = $CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer3/ButtonSair
 
@@ -13,6 +15,7 @@ var _ignorar_mudanca: bool
 func _ready() -> void:
 	botao_iniciar.grab_focus()
 	botao_iniciar.pressed.connect(_solicitar_inicio)
+	botao_estat.pressed.connect(_solicitar_estatisticas)
 	botao_config.pressed.connect(_abrir_configuracoes)
 	botao_sair.pressed.connect(_solicitar_saida)
 	_ignorar_mudanca = true
@@ -23,6 +26,9 @@ func _solicitar_inicio() -> void:
 	ControladorSom.tocar_sfx(ControladorSom.botoes)
 	iniciar.emit()
 
+func _solicitar_estatisticas() -> void:
+	estatisticas.emit()
+	
 func _abrir_configuracoes() -> void:
 	ControladorSom.tocar_sfx(ControladorSom.botoes)
 	opcoes.emit()

@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://cbtfxpbu747gp"]
+
+[ext_resource type="Script" uid="uid://cr88s51a4diml" path="res://ui/estatisticas.gd" id="1_65ifc"]
+[ext_resource type="Texture2D" uid="uid://bf5730evqxcso" path="res://recursos/graficos/menu/background_menu.png" id="1_ef8cw"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_65ifc"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="3_ti6a8"]
+
+[node name="Estatisticas" type="Node2D" unique_id=108643819]
+script = ExtResource("1_65ifc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=451985904]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1537064249]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BG" type="TextureRect" parent="CanvasLayer/Control" unique_id=1277619834]
+layout_mode = 0
+offset_right = 270.0
+offset_bottom = 360.0
+texture = ExtResource("1_ef8cw")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=1842759685]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -49.5
+offset_top = 40.0
+offset_right = 49.5
+offset_bottom = 80.0
+grow_horizontal = 2
+
+[node name="Titulo" type="Label" parent="CanvasLayer/Control/MarginContainer" unique_id=689215845]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 30
+text = "Estatisticas"
+
+[node name="ConteinerEstat" type="MarginContainer" parent="CanvasLayer/Control" unique_id=859418139]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/ConteinerEstat" unique_id=1145190630]
+layout_mode = 2
+
+[node name="MaiorPontuacao" type="Label" parent="CanvasLayer/Control/ConteinerEstat/VBoxContainer" unique_id=365637108]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 20
+text = "Maior Pontuação: 0"
+
+[node name="InimigosMortes" type="Label" parent="CanvasLayer/Control/ConteinerEstat/VBoxContainer" unique_id=528189320]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 20
+text = "Inimigos Derrotados: 0"
+
+[node name="InimigosBMortes" type="Label" parent="CanvasLayer/Control/ConteinerEstat/VBoxContainer" unique_id=1532475222]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 20
+text = "Inimigos Bonus
+ Derrotados: 0"
+
+[node name="OndasDerrrotadas" type="Label" parent="CanvasLayer/Control/ConteinerEstat/VBoxContainer" unique_id=1116402214]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 20
+text = "Ondas Derrotas: 0"
+
+[node name="NiveisConcluidos" type="Label" parent="CanvasLayer/Control/ConteinerEstat/VBoxContainer" unique_id=1929598484]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 20
+text = "Níveis Concluidos: 0"
+
+[node name="ProjteisDestruidos" type="Label" parent="CanvasLayer/Control/ConteinerEstat/VBoxContainer" unique_id=1159239197]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 20
+text = "Projeteis Destruidos: 0"
+
+[node name="Mortes" type="Label" parent="CanvasLayer/Control/ConteinerEstat/VBoxContainer" unique_id=202110098]
+layout_mode = 2
+theme = ExtResource("2_65ifc")
+theme_override_font_sizes/font_size = 20
+text = "Mortes: 0"
+
+[node name="ContainerBotao" type="MarginContainer" parent="CanvasLayer/Control" unique_id=2039076756]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -60.0
+offset_right = 20.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="BotaoSair" type="Button" parent="CanvasLayer/Control/ContainerBotao" unique_id=1214351407]
+layout_mode = 2
+theme = ExtResource("3_ti6a8")
+text = "Sair"

@@ -17,7 +17,9 @@ const MENOR_TEMPO_TROCA_MS = 30
 @export var navegacao: AudioStream = AudioStream.new()
 
 var _opcoes: Array[AudioStreamPlayer] = []
+var _indices_bus: Dictionary = {}
 var _music_player: AudioStreamPlayer
+var _ui_player: AudioStreamPlayer
 var _player: AudioStreamPlayer
 var _ultimo_tocado_ms: Dictionary = {}
 var _escala_pitch: Array[float] = [0.5, 1.0, 1.5]
@@ -29,12 +31,30 @@ func _ready() -> void:
 		_player.bus = "SFX"
 		add_child(_player)
 		_opcoes.append(_player)
+	_indices_bus["Master"] = AudioServer.get_bus_index("Master")
+	_indices_bus["SFX"] = AudioServer.get_bus_index("SFX")
+	_indices_bus["Musica"] = AudioServer.get_bus_index("Musica")
 	
 	_music_player = AudioStreamPlayer.new()
 	_music_player.bus = "Musica"
 	_music_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	_ui_player = AudioStreamPlayer.new()
+	_ui_player.bus = "SFX"
+	_ui_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_music_player)
+	add_child(_ui_player)
+
+func alterar_volume(bus: String, valor: float) -> void:
+	var index = _indices_bus.get(bus, -1)
+	if index == -1:
+		return
 	
+	var ajuste = clamp(valor, 0.0, 1.0)
+	var mutado = ajuste <= 0.001
+	AudioServer.set_bus_mute(index, mutado)
+	if not mutado:
+		AudioServer.set_bus_volume_db(index, linear_to_db(ajuste))
+
 func tocar_sfx(som: AudioStream) -> void:
 	if som == null:
 		return
@@ -46,6 +66,21 @@ func tocar_sfx(som: AudioStream) -> void:
 	_ultimo_tocado_ms[som] = momento
 	
 	var player_escolhido = _escolher_player()
+	player_escolhido.stream = som
+	player_escolhido.pitch_scale = _escala_pitch.pick_random()
+	player_escolhido.play()
+
+func tocar_ui(som: AudioStream) -> void:
+	if som == null:
+		return
+	
+	# Impede o mesmo som de disparar várias vezes 
+	var momento = Time.get_ticks_msec()
+	if momento - _ultimo_tocado_ms.get(som, 0) < MENOR_TEMPO_TROCA_MS:
+		return
+	_ultimo_tocado_ms[som] = momento
+	
+	var player_escolhido = _ui_player
 	player_escolhido.stream = som
 	player_escolhido.pitch_scale = _escala_pitch.pick_random()
 	player_escolhido.play()

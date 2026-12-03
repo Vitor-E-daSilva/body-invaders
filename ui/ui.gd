@@ -1,6 +1,7 @@
 extends Node2D
 
 signal despausar
+signal estatisticas
 signal config
 signal sair
 
@@ -10,12 +11,14 @@ signal sair
 @onready var transicao: Control = $CanvasLayerNivel/Control/Transicao
 @onready var menu: Control = $CanvasLayerNivel/Control/Menu
 @onready var botao_continuar: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonContinuar
+@onready var botao_estat: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonEstat 
 @onready var botao_config: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonCfg
 @onready var botao_sair: Button = $CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer/ButtonMenu
 
 var _tela_atual: Control = null
 var _vida_atual: int = 3
 var _pontuacao_atual: int = 0
+var _ignorar_mudanca: bool = true
 
 func _ready() -> void:
 	Global.pontuacao_mudou.connect(_atualizar_pontuacao)
@@ -23,8 +26,10 @@ func _ready() -> void:
 	_atualizar_vida(_vida_atual)
 	_atualizar_pontuacao(_pontuacao_atual)
 	botao_continuar.pressed.connect(_despausar)
+	botao_estat.pressed.connect(_abrir_estatisticas)
 	botao_config.pressed.connect(_abrir_configuracoes)
 	botao_sair.pressed.connect(_sair)
+	get_viewport().gui_focus_changed.connect(_foco_mudou)
 	chamar_hud()
 	
 func _atualizar_vida(quantia: int) -> void:
@@ -66,8 +71,19 @@ func _despausar() -> void:
 	chamar_hud()
 	despausar.emit()
 
+func _abrir_estatisticas() -> void:
+	estatisticas.emit()
+	
 func _abrir_configuracoes() -> void:
 	config.emit()
 	
 func _sair() -> void:
 	sair.emit()
+
+func _foco_mudou(_node: Node) -> void:
+	if _ignorar_mudanca:
+		_ignorar_mudanca = false
+		return
+	
+	ControladorSom.tocar_ui(ControladorSom.navegacao)
+ 

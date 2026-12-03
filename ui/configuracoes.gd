@@ -25,21 +25,24 @@ func _ready() -> void:
 
 func _atualizar_volume_musica(quantidade: float) -> void:
 	_vol_atual_musica = quantidade
-	valor_musica.text =str(_vol_atual_musica)
+	valor_musica.text = str(_vol_atual_musica*100)
 	if vol_musica.value != _vol_atual_musica:
 		vol_musica.value = _vol_atual_musica
 
 func _atualizar_volume_som(quantidade: float)-> void:
 	_vol_atual_som = quantidade
-	valor_som.text = str(_vol_atual_som)
+	valor_som.text = str(_vol_atual_som*100)
 	vol_som.value = _vol_atual_som
 
 func _alterar_volume_musica(_bool: bool) -> void:
 	Global.mudar_vol_musica(vol_musica.value)
+	ControladorSom.alterar_volume("Musica", _vol_atual_musica)
 
 func _alterar_volume_som(_bool: bool) -> void:
 	Global.mudar_vol_som(vol_som.value)
+	ControladorSom.alterar_volume("SFX",_vol_atual_som)
 	
 func _sair() -> void:
+	Global.salvar_recordes()
 	voltar.emit()
 	queue_free()

@@ -9,7 +9,7 @@ signal adquiriu_pontos(pontos)
 @export var layout: LayoutOnda
 @export var margem_esquerda: float = 10.0
 @export var margem_direita: float = 240.0
-@export var canto_y: float = 360
+@export var canto_y: float = 329
 @export var intervalo_minimo_movimento: float = 0.05
 
 # Nodes padrão da onda
@@ -177,6 +177,7 @@ func _inimigo_morreu(_inimigo: InimigoBase, _pontos: int, coluna: int, linha: in
 		tempo_movimento.stop()
 		tempo_disparo.stop()
 		onda_derotada.emit()
+		Global.atualizar_ondas_derrotadas()
 		return
 	
 	adquiriu_pontos.emit(_pontos)

@@ -197,6 +197,11 @@ layout_mode = 2
 theme = ExtResource("4_vkava")
 text = "Continuar"
 
+[node name="ButtonEstat" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1239502258]
+layout_mode = 2
+theme = ExtResource("4_vkava")
+text = "Estatisticas"
+
 [node name="ButtonCfg" type="Button" parent="CanvasLayerNivel/Control/Menu/CenterContainer/VBoxContainer" unique_id=1759174422]
 layout_mode = 2
 theme = ExtResource("4_vkava")

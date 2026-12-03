@@ -73,6 +73,16 @@ theme = ExtResource("2_iesyk")
 text = "Iniciar"
 icon_alignment = 1
 
+[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer" unique_id=869683560]
+layout_mode = 2
+
+[node name="ButtonEstatisticas" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer4" unique_id=86536340]
+layout_mode = 2
+size_flags_vertical = 4
+theme = ExtResource("2_iesyk")
+text = "Estat."
+icon_alignment = 1
+
 [node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer" unique_id=1756261303]
 layout_mode = 2
 

@@ -8,6 +8,7 @@ signal morreu(enemy: InimigoBase, pontos: int)
 @export var vida_max: int = 1
 @export var valor_pontos: int = 10
 @export var centro_largura: float = 8.0
+@export var bonus: bool = false
 
 # Variaveis de ataque
 @export_group("Combate")
@@ -75,7 +76,11 @@ func _morte() -> void:
 	
 	# Emite o sinal de morte
 	morreu.emit(self, valor_pontos)
-	
+	if bonus:
+		Global.atualizar_inimigos_bonus_derrotados()
+	else:
+		Global.atualizar_inimigos_derrotados()
+		
 	if sprite.sprite_frames.has_animation(&"morte"):
 		sprite.play(&"morte")
 		sprite.animation_finished.connect(queue_free, CONNECT_ONE_SHOT)

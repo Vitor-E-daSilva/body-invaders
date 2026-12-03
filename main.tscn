@@ -4,11 +4,13 @@
 [ext_resource type="PackedScene" uid="uid://bo6bxhcftniv3" path="res://ui/menu_principal.tscn" id="2_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://ch8e4e320w7dm" path="res://niveis/niveis.tscn" id="3_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cuwobc4w5qg5t" path="res://ui/configuracoes.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cbtfxpbu747gp" path="res://ui/estatisticas.tscn" id="5_lquwl"]
 
 [node name="Main" type="Node2D" unique_id=1332087114]
 script = ExtResource("1_ig7tw")
 cenas = {
 "config": ExtResource("4_1bvp3"),
+"estat": ExtResource("5_lquwl"),
 "fases": ExtResource("3_h2yge"),
 "menu": ExtResource("2_0xm2m")
 }

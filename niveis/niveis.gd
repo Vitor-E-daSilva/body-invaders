@@ -2,6 +2,7 @@ extends Node2D
 
 signal vitoria
 signal derrota
+signal estatisticas
 signal opcoes
 signal sair
 
@@ -17,6 +18,7 @@ var _nivel_ativo: Node = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	ui.despausar.connect(_despausar)
+	ui.estatisticas.connect(_chamar_estatisticas)
 	ui.config.connect(_chamar_config)
 	ui.sair.connect(_sair)
 	
@@ -40,12 +42,15 @@ func _escolher_nivel() -> PackedScene:
 
 func _nivel_concluido() -> void:
 	_nivel_atual += 1
+	Global.atualizar_niveis_concluidos()
+	Global.salvar_recordes()
 	if _nivel_atual > niveis.size():
 		vitoria.emit()
 	else:
 		_iniciar_nivel()
 
 func _derrota() -> void:
+	Global.salvar_recordes()
 	derrota.emit()
 	
 func _pausar() -> void:
@@ -55,6 +60,9 @@ func _despausar() -> void:
 	_nivel_ativo._pausado = false
 	_nivel_ativo.get_tree().paused = false
 
+func _chamar_estatisticas() -> void:
+	estatisticas.emit()
+	
 func _chamar_config() -> void:
 	opcoes.emit()
 	
@@ -63,4 +71,5 @@ func focar_botao() -> void:
 
 func _sair() -> void:
 	get_tree().paused = false
+	Global.salvar_recordes()
 	sair.emit()

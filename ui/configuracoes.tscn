@@ -1,0 +1,167 @@
+[gd_scene format=3 uid="uid://cuwobc4w5qg5t"]
+
+[ext_resource type="Texture2D" uid="uid://bf5730evqxcso" path="res://recursos/graficos/menu/background_menu.png" id="1_fs6xg"]
+[ext_resource type="Script" uid="uid://bd2tx8f26jgk1" path="res://ui/configuracoes.gd" id="1_pe7tr"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_pe7tr"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="3_htk4n"]
+[ext_resource type="FontFile" uid="uid://d3a4prle3a1f0" path="res://recursos/graficos/fontes/BitPotionExt.ttf" id="5_htk4n"]
+
+[sub_resource type="Theme" id="Theme_nd7v2"]
+default_font = ExtResource("5_htk4n")
+default_font_size = 30
+
+[node name="Configuracoes" type="Node2D" unique_id=1181091563]
+script = ExtResource("1_pe7tr")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=366668414]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=2044997647]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+mouse_behavior_recursive = 1
+
+[node name="BG" type="TextureRect" parent="CanvasLayer/Control" unique_id=1730166752]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_fs6xg")
+
+[node name="VolumeMusica" type="Control" parent="CanvasLayer/Control" unique_id=689614684]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContainerOpcao" type="MarginContainer" parent="CanvasLayer/Control/VolumeMusica" unique_id=1841127984]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 148.0
+offset_right = 60.0
+offset_bottom = 168.0
+
+[node name="Opcao" type="Label" parent="CanvasLayer/Control/VolumeMusica/ContainerOpcao" unique_id=279543645]
+layout_mode = 2
+theme = ExtResource("2_pe7tr")
+theme_override_font_sizes/font_size = 18
+text = "música: "
+uppercase = true
+
+[node name="ContainerVolume" type="MarginContainer" parent="CanvasLayer/Control/VolumeMusica" unique_id=807789171]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 150.0
+offset_right = 210.0
+offset_bottom = 166.0
+
+[node name="Volume" type="HSlider" parent="CanvasLayer/Control/VolumeMusica/ContainerVolume" unique_id=385456860]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("3_htk4n")
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="ContainerValor" type="MarginContainer" parent="CanvasLayer/Control/VolumeMusica" unique_id=660603290]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 151.0
+offset_right = 231.0
+offset_bottom = 163.0
+
+[node name="Valor" type="Label" parent="CanvasLayer/Control/VolumeMusica/ContainerValor" unique_id=283866259]
+layout_mode = 2
+theme = ExtResource("2_pe7tr")
+text = "100"
+uppercase = true
+
+[node name="VolumeSom" type="Control" parent="CanvasLayer/Control" unique_id=1931097372]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ContainerOpcao" type="MarginContainer" parent="CanvasLayer/Control/VolumeSom" unique_id=891306606]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 198.0
+offset_right = 60.0
+offset_bottom = 218.0
+
+[node name="Opcao" type="Label" parent="CanvasLayer/Control/VolumeSom/ContainerOpcao" unique_id=515387849]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("2_pe7tr")
+theme_override_font_sizes/font_size = 18
+text = "SFX: "
+uppercase = true
+
+[node name="ContainerVolume" type="MarginContainer" parent="CanvasLayer/Control/VolumeSom" unique_id=336594920]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 200.0
+offset_right = 210.0
+offset_bottom = 216.0
+
+[node name="Volume" type="HSlider" parent="CanvasLayer/Control/VolumeSom/ContainerVolume" unique_id=1785268659]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("3_htk4n")
+max_value = 1.0
+step = 0.05
+
+[node name="ContainerValor" type="MarginContainer" parent="CanvasLayer/Control/VolumeSom" unique_id=897185574]
+layout_mode = 0
+offset_left = 220.0
+offset_top = 201.0
+offset_right = 231.0
+offset_bottom = 213.0
+
+[node name="Valor" type="Label" parent="CanvasLayer/Control/VolumeSom/ContainerValor" unique_id=1096191167]
+layout_mode = 2
+theme = ExtResource("2_pe7tr")
+text = "100"
+uppercase = true
+
+[node name="ContainerBotao" type="MarginContainer" parent="CanvasLayer/Control" unique_id=197590517]
+layout_mode = 0
+offset_left = 117.0
+offset_top = 230.0
+offset_right = 153.0
+offset_bottom = 252.0
+
+[node name="Voltar" type="Button" parent="CanvasLayer/Control/ContainerBotao" unique_id=1328270196]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("3_htk4n")
+text = "Voltar
+"
+
+[node name="ContainerTitulo" type="MarginContainer" parent="CanvasLayer/Control" unique_id=2118633856]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -57.0
+offset_top = 40.0
+offset_right = 57.0
+offset_bottom = 80.0
+grow_horizontal = 2
+theme = SubResource("Theme_nd7v2")
+
+[node name="Titulo" type="Label" parent="CanvasLayer/Control/ContainerTitulo" unique_id=911515989]
+layout_mode = 2
+text = "Configurações"

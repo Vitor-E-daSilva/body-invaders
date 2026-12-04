@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://bo6bxhcftniv3"]
+
+[ext_resource type="Texture2D" uid="uid://bf5730evqxcso" path="res://recursos/graficos/menu/background_menu.png" id="1_1txnj"]
+[ext_resource type="Script" uid="uid://bjprtb3blsgtr" path="res://ui/menu_principal.gd" id="1_fw5kl"]
+[ext_resource type="Texture2D" uid="uid://mlclhn27qg60" path="res://recursos/graficos/menu/logo.png" id="2_fw5kl"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="2_iesyk"]
+
+[node name="MenuPrincipal" type="Node2D" unique_id=528040704]
+script = ExtResource("1_fw5kl")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=422098135]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=727914972]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=208009171]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_1txnj")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=370348074]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -87.5
+offset_top = 30.0
+offset_right = 87.5
+offset_bottom = 110.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/MarginContainer" unique_id=1727936980]
+layout_mode = 2
+texture = ExtResource("2_fw5kl")
+
+[node name="ContainerBotoes" type="MarginContainer" parent="CanvasLayer/Control" unique_id=429225837]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.5
+offset_top = -40.0
+offset_right = 34.5
+offset_bottom = 40.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/ContainerBotoes" unique_id=251569906]
+layout_mode = 2
+size_flags_stretch_ratio = 0.0
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer" unique_id=1523307130]
+layout_mode = 2
+
+[node name="ButtonIniciar" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer" unique_id=228330376]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("2_iesyk")
+text = "Iniciar"
+icon_alignment = 1
+
+[node name="MarginContainer4" type="MarginContainer" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer" unique_id=869683560]
+layout_mode = 2
+
+[node name="ButtonEstatisticas" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer4" unique_id=86536340]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("2_iesyk")
+text = "Estat."
+icon_alignment = 1
+
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer" unique_id=1756261303]
+layout_mode = 2
+
+[node name="ButtonConfig" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer2" unique_id=469710352]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("2_iesyk")
+text = "Config."
+
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer" unique_id=471410305]
+layout_mode = 2
+
+[node name="ButtonSair" type="Button" parent="CanvasLayer/Control/ContainerBotoes/VBoxContainer/MarginContainer3" unique_id=2023556863]
+layout_mode = 2
+mouse_filter = 2
+theme = ExtResource("2_iesyk")
+text = "Sair
+"

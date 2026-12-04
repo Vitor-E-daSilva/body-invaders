@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://b65ep212m8wwf" path="res://recursos/som/8-morte_final_do_player.mp3" id="8_sldd5"]
 [ext_resource type="AudioStream" uid="uid://blsr03h1f0utm" path="res://recursos/som/9-botoes.mp3" id="9_mxook"]
 [ext_resource type="AudioStream" uid="uid://r07lc1p1s2yb" path="res://recursos/som/1-fase_arcade.mp3" id="10_ibrmn"]
+[ext_resource type="AudioStream" uid="uid://gal3pa204dwd" path="res://recursos/som/12 - troca de botao no menu.mp3" id="12_84ov3"]
 
 [node name="ControladorSom" type="Node2D" unique_id=1774083901]
 script = ExtResource("1_yplgn")
@@ -24,3 +25,4 @@ disparo_inimigo = ExtResource("6_ihy03")
 ultima_vida = ExtResource("7_kacrv")
 morte_jogador = ExtResource("8_sldd5")
 botoes = ExtResource("9_mxook")
+navegacao = ExtResource("12_84ov3")

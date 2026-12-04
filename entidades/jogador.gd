@@ -76,6 +76,7 @@ func tomar_dano(quantia: int) -> void:
 		_morte()
 	
 	jogador_tomou_dano.emit(_vida)
+	Global.mudar_vida(_vida)
 
 func _flash_acerto() -> void:
 	var tween : Tween = create_tween()
@@ -87,5 +88,6 @@ func _morte() -> void:
 	hurtbox.set_deferred("Disabled", true)
 
 	# Emite o sinal de morte
+	Global.atualizar_mortes()
 	jogador_morreu.emit()
 	queue_free()

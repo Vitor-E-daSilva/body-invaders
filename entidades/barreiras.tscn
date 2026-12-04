@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://btoe3luejrkps"]
+
+[ext_resource type="Script" path="res://entidades/barreiras.gd" id="1_ctp1b"]
+
+[node name="Barreiras" type="Node2D" unique_id=468152041]
+script = ExtResource("1_ctp1b")

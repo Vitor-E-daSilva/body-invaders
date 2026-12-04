@@ -37,6 +37,7 @@ func _acertar_alvo(alvo: Node2D) -> void:
 	
 	if alvo.has_method(&"diminuir_durabilidade"):
 		alvo.diminuir_durabilidade(dano_projeteis)
+		diminuir_durabilidade(alvo.dano_projeteis)
 
 func diminuir_durabilidade(_quantidade: int):
 	if _acertou or not destrutivel:

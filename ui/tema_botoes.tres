@@ -2,6 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://mirqj68wxsfh" path="res://recursos/graficos/menu/botao.png" id="1_0l8er"]
 [ext_resource type="FontFile" uid="uid://d3a4prle3a1f0" path="res://recursos/graficos/fontes/BitPotionExt.ttf" id="1_rkh5j"]
+[ext_resource type="Texture2D" uid="uid://bbghyebcdskt3" path="res://recursos/graficos/menu/bola.png" id="2_kk3b0"]
+[ext_resource type="Texture2D" uid="uid://ilalbab0mrvb" path="res://recursos/graficos/menu/barra.png" id="3_a2kiq"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rjrli"]
 texture = ExtResource("1_0l8er")
@@ -58,6 +60,11 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kk3b0"]
+texture = ExtResource("3_a2kiq")
+texture_margin_top = 8.0
+texture_margin_bottom = 8.0
+
 [resource]
 default_font = ExtResource("1_rkh5j")
 /icons/bg = ExtResource("1_0l8er")
@@ -84,3 +91,6 @@ Button/styles/disabled = SubResource("StyleBoxFlat_0l8er")
 Button/styles/focus = SubResource("StyleBoxFlat_rjrli")
 Button/styles/normal = SubResource("StyleBoxTexture_0l8er")
 Button/styles/pressed = SubResource("StyleBoxFlat_a2kiq")
+HSlider/icons/grabber = ExtResource("2_kk3b0")
+HSlider/styles/grabber_area_highlight = null
+HSlider/styles/slider = SubResource("StyleBoxTexture_kk3b0")

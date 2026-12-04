@@ -149,6 +149,11 @@ func _spawnar_onda() -> void:
 		_possiveis_layouts = layouts_dificeis
 		
 	tempo_spawn.stop()
+	if _possiveis_layouts.size() <= 0:
+		_onda_atual += 1
+		_spawnar_onda()
+		return
+		
 	if _possiveis_layouts.size() > 1 and _layout_anterior in _possiveis_layouts:
 		_possiveis_layouts.erase(_layout_anterior)
 
@@ -174,9 +179,6 @@ func _onda_derrotada() -> void:
 		onda.position = Vector2(20, _posicao_limite_onda)
 	tempo_inimigo_bonus.stop()
 	tempo_spawn.start()
-	
-	print("Pontuação:", _pontuacao)
-	print("Maior:", _maior_pontuacao)
 
 ## Funções de inimigo bonus (IB)
 

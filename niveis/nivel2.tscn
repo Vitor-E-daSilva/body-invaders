@@ -34,7 +34,6 @@ texture_filter = 1
 script = ExtResource("1_b4xa1")
 layouts_medios = Array[ExtResource("2_1kagn")]([ExtResource("3_b4xa1")])
 layouts_dificeis = Array[ExtResource("2_1kagn")]([ExtResource("4_1kagn")])
-maximo_ondas = 2.0
 inimigo_bonus = ExtResource("5_826eh")
 
 [node name="Projeteis" type="Node2D" parent="." unique_id=687819954 groups=["projeteis"]]

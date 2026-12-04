@@ -3,9 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://c0fk74my3dixv" path="res://entidades/jogador.tscn" id="1_61e0j"]
 [ext_resource type="Script" uid="uid://2ox31o520txe" path="res://niveis/nivel.gd" id="1_wbyj6"]
 [ext_resource type="Script" uid="uid://bxrht81rvnn7j" path="res://entidades/inimigos/onda/layout_onda.gd" id="2_0ik72"]
+[ext_resource type="Resource" uid="uid://7isg14m8u6h2" path="res://entidades/inimigos/onda/layouts/faceis/onda_incial.tres" id="3_bewi8"]
 [ext_resource type="PackedScene" uid="uid://cmvcwrqn6gast" path="res://entidades/inimigos/onda/onda.tscn" id="3_hbldr"]
-[ext_resource type="Resource" uid="uid://dmscmdsmpnnrf" path="res://entidades/inimigos/onda/layouts/medios/onda_media.tres" id="4_j7q31"]
-[ext_resource type="Resource" uid="uid://da0faae7fmlpc" path="res://entidades/inimigos/onda/layouts/dificeis/onda_dificil.tres" id="5_i0vtr"]
 [ext_resource type="Texture2D" uid="uid://dvh1bhxywvocn" path="res://recursos/graficos/Background/vida_cheia/cerebro.png" id="6_8smc7"]
 [ext_resource type="PackedScene" uid="uid://c2sw73dbjho17" path="res://entidades/inimigos/protozoario.tscn" id="6_i0vtr"]
 [ext_resource type="Texture2D" uid="uid://db36un3fph3mh" path="res://recursos/graficos/Background/2_vidas/cerebro_2.png" id="7_fspq8"]
@@ -32,8 +31,7 @@ animations = [{
 [node name="Nivel1" type="Node2D" unique_id=351119694 groups=["projeteis"]]
 texture_filter = 1
 script = ExtResource("1_wbyj6")
-layouts_medios = Array[ExtResource("2_0ik72")]([ExtResource("4_j7q31")])
-layouts_dificeis = Array[ExtResource("2_0ik72")]([ExtResource("5_i0vtr")])
+layouts_faceis = Array[ExtResource("2_0ik72")]([ExtResource("3_bewi8")])
 inimigo_bonus = ExtResource("6_i0vtr")
 
 [node name="Projeteis" type="Node2D" parent="." unique_id=687819954 groups=["projeteis"]]

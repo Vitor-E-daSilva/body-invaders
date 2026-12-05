@@ -18,6 +18,7 @@ func _ready() -> void:
 
 func tomar_dano(quantia: int) -> void:
 	_vida -= quantia
+	ControladorSom.tocar_sfx(ControladorSom.barreira)
 	if _vida > 0:
 		_atualizar_visual()
 	else:

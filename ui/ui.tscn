@@ -2,9 +2,9 @@
 
 [ext_resource type="Script" uid="uid://hf6ivj6cydny" path="res://ui/ui.gd" id="1_wl5ax"]
 [ext_resource type="Texture2D" uid="uid://upod166idhbh" path="res://recursos/graficos/UI/tela_vida.png" id="2_tf0e0"]
-[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_wl5ax"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://recursos/temas/tema_texto.tres" id="2_wl5ax"]
 [ext_resource type="Texture2D" uid="uid://c87ckgtfgssds" path="res://recursos/graficos/UI/vida.png" id="4_tf0e0"]
-[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="4_vkava"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://recursos/temas/tema_botoes.tres" id="4_vkava"]
 [ext_resource type="Texture2D" uid="uid://bifr25vchhoa0" path="res://recursos/graficos/menu/tela_vitoria_transicao.png" id="5_bo1jx"]
 [ext_resource type="Texture2D" uid="uid://c06naojfywb6f" path="res://recursos/graficos/menu/caixa_pause.png" id="6_bo1jx"]
 
@@ -146,6 +146,7 @@ theme = ExtResource("2_wl5ax")
 
 [node name="LabelPontuacao" type="Label" parent="CanvasLayerNivel/Control/Transicao/MarginContainer" unique_id=298424243]
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Pontuacao: 0"
 horizontal_alignment = 1
 
@@ -166,6 +167,7 @@ theme = ExtResource("2_wl5ax")
 
 [node name="LabelMaiorPontuacao" type="Label" parent="CanvasLayerNivel/Control/Transicao/MarginContainer2" unique_id=282447822]
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 text = "Recorde: 0"
 horizontal_alignment = 1
 

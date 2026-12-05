@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://cr88s51a4diml" path="res://ui/estatisticas.gd" id="1_65ifc"]
 [ext_resource type="Texture2D" uid="uid://bf5730evqxcso" path="res://recursos/graficos/menu/background_menu.png" id="1_ef8cw"]
-[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_65ifc"]
-[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="3_ti6a8"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://recursos/temas/tema_texto.tres" id="2_65ifc"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://recursos/temas/tema_botoes.tres" id="3_ti6a8"]
 
 [node name="Estatisticas" type="Node2D" unique_id=108643819]
 script = ExtResource("1_65ifc")

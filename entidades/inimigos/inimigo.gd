@@ -80,12 +80,9 @@ func _morte() -> void:
 		Global.atualizar_inimigos_bonus_derrotados()
 	else:
 		Global.atualizar_inimigos_derrotados()
-		
-	if sprite.sprite_frames.has_animation(&"morte"):
-		sprite.play(&"morte")
-		sprite.animation_finished.connect(queue_free, CONNECT_ONE_SHOT)
-	else:
-		queue_free()
+	
+	ControladorSom.parar_bonus()
+	queue_free()
 
 func _acertar_alvo(alvo: CharacterBody2D) -> void:
 	if alvo.has_method(&"tomar_dano"):

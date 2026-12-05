@@ -3,7 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://bf5730evqxcso" path="res://recursos/graficos/menu/background_menu.png" id="1_1txnj"]
 [ext_resource type="Script" uid="uid://bjprtb3blsgtr" path="res://ui/menu_principal.gd" id="1_fw5kl"]
 [ext_resource type="Texture2D" uid="uid://mlclhn27qg60" path="res://recursos/graficos/menu/logo.png" id="2_fw5kl"]
-[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="2_iesyk"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://recursos/temas/tema_botoes.tres" id="2_iesyk"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://recursos/temas/tema_texto.tres" id="5_dhvkh"]
 
 [node name="MenuPrincipal" type="Node2D" unique_id=528040704]
 script = ExtResource("1_fw5kl")
@@ -104,3 +105,20 @@ mouse_filter = 2
 theme = ExtResource("2_iesyk")
 text = "Sair
 "
+
+[node name="ContainerVersao" type="MarginContainer" parent="CanvasLayer/Control" unique_id=1749865946]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -57.0
+offset_top = -40.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="Versao" type="Label" parent="CanvasLayer/Control/ContainerVersao" unique_id=296582200]
+layout_mode = 2
+theme = ExtResource("5_dhvkh")
+text = "versão: 1.0-Alpha  "

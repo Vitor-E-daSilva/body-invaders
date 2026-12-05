@@ -11,6 +11,7 @@ collision_layer = 8
 collision_mask = 53
 script = ExtResource("1_ot1f0")
 velocidade = 300.0
+dano_projeteis = 2
 destrutivel = true
 durabilidade = 2
 metadata/_custom_type_script = "uid://b15n01ufscgi0"

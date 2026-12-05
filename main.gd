@@ -34,8 +34,8 @@ func _iniciar_fases() -> void:
 	var _cena_escolhida = cenas["fases"].instantiate()
 	cena.add_child(_cena_escolhida)
 	_tela_atual = _cena_escolhida
-	_tela_atual.vitoria.connect(_mostrar_tela_vitoria)
-	_tela_atual.derrota.connect(_mostrar_game_over)
+	_tela_atual.vitoria.connect(_mostrar_tela_vitoria.call_deferred)
+	_tela_atual.derrota.connect(_mostrar_game_over.call_deferred)
 	_tela_atual.estatisticas.connect(_abrir_estatisticas)
 	_tela_atual.opcoes.connect(_abrir_configuracoes)
 	_tela_atual.sair.connect(_abrir_menu)

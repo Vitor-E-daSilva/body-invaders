@@ -27,6 +27,7 @@ func _solicitar_inicio() -> void:
 	iniciar.emit()
 
 func _solicitar_estatisticas() -> void:
+	ControladorSom.tocar_sfx(ControladorSom.botoes)
 	estatisticas.emit()
 	
 func _abrir_configuracoes() -> void:

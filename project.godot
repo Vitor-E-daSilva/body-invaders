@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="Body Invaders"
+config/description="Assuma o papel de um gróbulo lutando contra corpos invasores nesse shootemup arcade."
+config/version="1.0-Alpha"
 run/main_scene="uid://s22d2jkcjkbp"
 config/features=PackedStringArray("4.7", "Mobile")
-config/icon="res://recursos/icon.svg"
+boot_splash/bg_color=Color(0, 0, 0, 1)
+boot_splash/stretch_mode=0
+boot_splash/image="uid://mlclhn27qg60"
+config/icon="uid://c2xea7d6pr1oe"
 
 [audio]
 
@@ -28,6 +33,7 @@ ControladorSom="*uid://ddw86xc7y164l"
 
 window/size/viewport_width=640
 window/size/viewport_height=360
+window/size/mode=3
 window/size/window_width_override=1280
 window/size/window_height_override=720
 window/stretch/mode="viewport"

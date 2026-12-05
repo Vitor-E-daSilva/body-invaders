@@ -14,7 +14,7 @@ signal vida_jogador_mudou(nova_quantia: int)
 
 @export_group("Nivel")
 @export var maximo_ondas: float = 3
-@export var intervalo_base_disparo_jogador: float = 0.75
+@export var intervalo_base_disparo_jogador: float = 0.625
 @export var escala_intervalo_movimento: float = 0.9 # Escala para diminuir o intervalo de acordo com a onda
 @export var escala_intervalo_disparo: float = 0.9
 
@@ -53,6 +53,7 @@ var _pausado: bool = false
 var _intervalo_disparo_jogador: float
 # Inimigo bônus:
 var _inimigo_bonus: InimigoBase = null
+var _pontos_adicionais: Array[int] = [0,100,200,300,400,500]
 var _intervalo_movimento_inimigo_bonus: float = 0.1
 var _direcao : int = 1
 var _margem_esquerda: int = 20
@@ -95,6 +96,7 @@ func _ready() -> void:
 	jogador.jogador_morreu.connect(_derrota)
 	jogador.jogador_tomou_dano.connect(_jogador_perdeu_vida)
 	_vida_jogador = jogador.vida_max
+	Global.mudar_vida(_vida_jogador)
 	_carregar_pontuacao()
 
 ## Funções de processo do nivel ##
@@ -116,15 +118,17 @@ func _derrota() -> void:
 
 func _vitoria() -> void:
 	Global.salvar_recordes()
-	Global.resetar()  
 	nivel_concluido.emit()
 
 func _carregar_pontuacao() -> void:
 	_maior_pontuacao = Global.get_maior_pontuacao()
 	_pontuacao = Global.get_pontuacao()
 	
-func _aumentar_pontuacao(_pontos: int) -> void:
-	Global.adicionar_pontos(_pontos)
+func _aumentar_pontuacao(pontos: int) -> void:
+	Global.adicionar_pontos(pontos)
+
+func _aumentar_pontuacao_bonus(_inimigo: InimigoBase, pontos: int) -> void:
+	Global.adicionar_pontos(pontos + _pontos_adicionais.pick_random())
 
 func _atualizar_pontuacao(_pontos: int) -> void:
 	_pontuacao = _pontos
@@ -190,7 +194,10 @@ func _spawnar_inimigo_bonus() -> void:
 	if _chance_spawn(chance_de_spawn):
 		_inimigo_bonus = inimigo_bonus.instantiate() as InimigoBase
 		_inimigo_bonus.position = Vector2(20,30)
+		_inimigo_bonus.morreu.connect(_aumentar_pontuacao_bonus)
 		add_child(_inimigo_bonus)
+		
+		ControladorSom.tocar_bonus(ControladorSom.inimigo_bonus)
 		tempo_movimento_inimigo_bonus.start()
 		tempo_vida_inimigo_bonus.start()
 		tempo_inimigo_bonus.stop()
@@ -200,6 +207,7 @@ func _despawnar_inimigo_bonus() -> void:
 	if _inimigo_bonus == null:
 		return
 	
+	ControladorSom.parar_bonus()
 	_inimigo_bonus.queue_free()
 	tempo_vida_inimigo_bonus.stop()
 	tempo_inimigo_bonus.start()
@@ -240,7 +248,7 @@ func _parada_tempo_disparo() -> void:
 # Captura vida do jogador
 func _jogador_perdeu_vida(_vida_restante: int) -> void:
 	_vida_jogador =_vida_restante
-	if _vida_jogador <= 1:
+	if _vida_jogador == 1:
 		ControladorSom.tocar_musica(ControladorSom.ultima_vida)
 	_avancar_frame_animacao()
 	vida_jogador_mudou.emit(_vida_jogador)

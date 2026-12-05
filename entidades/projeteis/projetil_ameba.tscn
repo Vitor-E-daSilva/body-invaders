@@ -13,6 +13,7 @@ velocidade = 300.0
 direcao = Vector2(0, 1)
 dano_projeteis = 2
 destrutivel = true
+durabilidade = 3
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=104553109]
 texture = ExtResource("2_5cw0d")

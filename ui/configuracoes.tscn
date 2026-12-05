@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://bf5730evqxcso" path="res://recursos/graficos/menu/background_menu.png" id="1_fs6xg"]
 [ext_resource type="Script" uid="uid://bd2tx8f26jgk1" path="res://ui/configuracoes.gd" id="1_pe7tr"]
-[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://ui/tema_texto.tres" id="2_pe7tr"]
-[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://ui/tema_botoes.tres" id="3_htk4n"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://recursos/temas/tema_texto.tres" id="2_pe7tr"]
+[ext_resource type="Theme" uid="uid://bt0v3xpw7d4qe" path="res://recursos/temas/tema_botoes.tres" id="3_htk4n"]
 [ext_resource type="FontFile" uid="uid://d3a4prle3a1f0" path="res://recursos/graficos/fontes/BitPotionExt.ttf" id="5_htk4n"]
 
 [sub_resource type="Theme" id="Theme_nd7v2"]

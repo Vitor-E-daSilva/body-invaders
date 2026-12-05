@@ -11,7 +11,7 @@ Jogo arcade estilo *Space Invaders* desenvolvido na **Godot Engine 4.7**, onde o
 
 ### Controles
 * **Mover:** Setas direcionais (`←` / `→`) 
-* **Atirar:** `j`
+* **Atirar:** `Space`
 * **Pausar:** `Esc` (ação `sair`)
 
 ---
@@ -42,6 +42,6 @@ s
 * **Ryan José Aragão Costa** - Decisões criativas em geral, desenvolvimento dos layouts das fases, balanceamento dos inimigos e escrita do GDD.
 * **Thiago Pereira Guimarães** - Responsável pela criação de músicas e efeitos sonoros (SFX) originais. Com o objetivo de reforçar a atmosfera, ambientação, o feedback das ações e a narrativa do jogo.
 * **Vitor** - Criação das classes de inimigos, ondas, nível e projéteis, adição de menus e controladores globais, conexão entre menus e gameplay
-**Sophia Arruda Nunes** — Criação de arte do jogo, incluindo player, inimigos, background, UI, logo, textos, animações e entre outros. Elaboração do conceito principal e ideia do jogo.
+* **Sophia Arruda Nunes** — Criação de arte do jogo, incluindo player, inimigos, background, UI, logo, textos, animações e entre outros. Elaboração do conceito principal e ideia do jogo.
 * **Alexandre Teixeira Leão** - Auxilioi na criação dos inimigos, botões, balas, barreira, os sprites dos powerups (apesar de nao terem sido usados), alem de ter ajudado no processo criativo e de ideias para mecanicas do jogo
 

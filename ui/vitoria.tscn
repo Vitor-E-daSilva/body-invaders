@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dm4anu833ju27" path="res://ui/vitoria.gd" id="1_jrv2h"]
 [ext_resource type="Texture2D" uid="uid://bnktu44wfiw0o" path="res://recursos/graficos/menu/vitoria_1.png" id="2_jrv2h"]
 [ext_resource type="Texture2D" uid="uid://cqjnjtbq5el0a" path="res://recursos/graficos/menu/vitoria_2.png" id="3_7gq6q"]
+[ext_resource type="Texture2D" uid="uid://bnxdhl2yltkbb" path="res://recursos/graficos/menu/creditos.png" id="5_4alx5"]
+[ext_resource type="Texture2D" uid="uid://dmdnhkn51rx1e" path="res://recursos/graficos/menu/agradecimento.png" id="6_8i5uy"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_nd7v2"]
 animations = [{
@@ -28,6 +30,23 @@ texture = ExtResource("1_jn68i")
 
 [node name="Creditos" type="Node2D" parent="." unique_id=1785579002]
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Creditos" unique_id=103666427]
+[node name="Vitoria" type="AnimatedSprite2D" parent="Creditos" unique_id=103666427]
 position = Vector2(135, 180)
 sprite_frames = SubResource("SpriteFrames_nd7v2")
+
+[node name="Creditos" type="Sprite2D" parent="Creditos" unique_id=324375649]
+position = Vector2(135, 555)
+texture = ExtResource("5_4alx5")
+
+[node name="Agradecimento" type="Sprite2D" parent="Creditos" unique_id=1454489296]
+position = Vector2(135, 900)
+texture = ExtResource("6_8i5uy")
+
+[node name="TimerInicio" type="Timer" parent="." unique_id=534173951]
+wait_time = 5.0
+
+[node name="TimerMovimento" type="Timer" parent="." unique_id=1004353588]
+wait_time = 0.05
+
+[node name="TimerFim" type="Timer" parent="." unique_id=125232817]
+wait_time = 61.0

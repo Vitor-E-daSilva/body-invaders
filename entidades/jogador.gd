@@ -70,6 +70,7 @@ func tomar_dano(quantia: int) -> void:
 		return
 		
 	_vida -= quantia
+	ControladorSom.tocar_sfx(ControladorSom.dano_jogador)
 	if _vida > 0:
 		_flash_acerto()
 	else:
@@ -89,5 +90,6 @@ func _morte() -> void:
 
 	# Emite o sinal de morte
 	Global.atualizar_mortes()
+	ControladorSom.tocar_sfx(ControladorSom.morte_jogador)
 	jogador_morreu.emit()
 	queue_free()

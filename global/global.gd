@@ -37,7 +37,7 @@ func _ready() -> void:
 func carregar_recordes() -> void:
 	var erro: Error = _config.load(SAVE_PATH)
 	if erro == OK:
-		_maior_pontuacao = _config.get_value(SECAO_RECORDES, MAIOR_PONTUACAO, 0)
+		_maior_pontuacao = _config.get_value(SECAO_RECORDES, MAIOR_PONTUACAO, _maior_pontuacao)
 		_inimigos_derrotados = _config.get_value(SECAO_RECORDES, INIMIGOS_DERROTADOS, _inimigos_derrotados)
 		_inimigos_bonus_derrotados = _config.get_value(SECAO_RECORDES, INIMIGOS_BONUS_DERROTADOS, _inimigos_bonus_derrotados )
 		_ondas_derrotadas = _config.get_value(SECAO_RECORDES, ONDAS_DERROTADAS, _ondas_derrotadas)
@@ -47,7 +47,7 @@ func carregar_recordes() -> void:
 		_vol_musica = _config.get_value(SECAO_CONFIG,VOLUME_MUSICA,_vol_musica)
 		_vol_som = _config.get_value(SECAO_CONFIG,VOLUME_SOM,_vol_som)
 	else:
-		_maior_pontuacao = 0
+		_maior_pontuacao = 100
 
 func salvar_recordes() -> void:
 	_config.set_value(SECAO_RECORDES, MAIOR_PONTUACAO, _maior_pontuacao)
@@ -68,7 +68,7 @@ func get_pontuacao() -> int:
 	return _pontuacao
 
 func get_maior_pontuacao() -> int:
-	return _pontuacao
+	return _maior_pontuacao
 	
 func adicionar_pontos(pontos: int):
 	_pontuacao += pontos

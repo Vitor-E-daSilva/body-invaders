@@ -36,7 +36,6 @@ script = ExtResource("1_7y4n8")
 layouts_faceis = Array[ExtResource("2_yta6c")]([ExtResource("3_7y4n8")])
 layouts_medios = Array[ExtResource("2_yta6c")]([ExtResource("4_yta6c")])
 layouts_dificeis = Array[ExtResource("2_yta6c")]([ExtResource("5_bpyae")])
-maximo_ondas = 2.0
 inimigo_bonus = ExtResource("6_muc7m")
 
 [node name="Projeteis" type="Node2D" parent="." unique_id=687819954 groups=["projeteis"]]

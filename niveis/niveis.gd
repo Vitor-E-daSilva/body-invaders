@@ -19,6 +19,7 @@ var _nivel_ativo: Node = null
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	self.process_mode = Node.PROCESS_MODE_PAUSABLE
+	get_tree().paused = false
 	ui.despausar.connect(_despausar)
 	ui.estatisticas.connect(_chamar_estatisticas)
 	ui.config.connect(_chamar_config)
@@ -32,23 +33,24 @@ func _iniciar_nivel() -> void:
 	if is_instance_valid(_nivel_ativo):
 		nivel.remove_child(_nivel_ativo)
 		_nivel_ativo.queue_free()
-		
-	var nivel_escohido = _escolher_nivel()
-	_nivel_ativo = nivel_escohido.instantiate()
+			
+	var nivel_escolhido = _escolher_nivel()
+	_nivel_ativo = nivel_escolhido.instantiate()
 	nivel.add_child(_nivel_ativo)
 	
-	_nivel_ativo.nivel_concluido.connect(_nivel_concluido)
-	_nivel_ativo.nivel_falho.connect(_derrota)
+	_nivel_ativo.nivel_concluido.connect(_nivel_concluido, CONNECT_ONE_SHOT)
+	_nivel_ativo.nivel_falho.connect(_derrota, CONNECT_ONE_SHOT)
 	_nivel_ativo.nivel_pausado.connect(_pausar)
 	
 func _escolher_nivel() -> PackedScene:
-	return niveis[_nivel_atual - 1]
+	return niveis[_nivel_atual - 1 ]
 
 func _nivel_concluido() -> void:
 	_nivel_atual += 1
-	Global.atualizar_niveis_concluidos()
+	Global.atualizar_niveis_concluidos()  
 	Global.salvar_recordes()
 	if _nivel_atual > niveis.size():
+		Global.resetar()
 		vitoria.emit()
 	else:
 		_chamar_transicao()
@@ -64,7 +66,8 @@ func _timer_transicao() -> void:
 
 func _derrota() -> void:
 	Global.salvar_recordes()
-	get_tree().paused = false
+	Global.resetar()
+	get_tree().paused = true
 	derrota.emit()
 	queue_free()
 	
@@ -88,4 +91,5 @@ func focar_botao() -> void:
 func _sair() -> void:
 	get_tree().paused = false
 	Global.salvar_recordes()
+	Global.resetar()
 	sair.emit()

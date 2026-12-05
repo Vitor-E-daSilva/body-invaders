@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://b0aaraj3gx5h3" path="res://ui/game_over.gd" id="1_5eixk"]
 [ext_resource type="Texture2D" uid="uid://dcgs50ekiqpvu" path="res://recursos/graficos/menu/gameover.png" id="1_oo8kp"]
+[ext_resource type="Theme" uid="uid://dwfj2at1rbmp5" path="res://recursos/temas/tema_texto.tres" id="3_j1fe5"]
 
 [node name="GameOver" type="Node2D" unique_id=568186129]
+visible = false
 script = ExtResource("1_5eixk")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=938597405]
@@ -17,7 +19,33 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control" unique_id=426309459]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 texture = ExtResource("1_oo8kp")
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/Control" unique_id=2136717299]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -101.0
+offset_top = -40.0
+offset_right = 101.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/MarginContainer" unique_id=25569582]
+layout_mode = 2
+size_flags_horizontal = 4
+theme = ExtResource("3_j1fe5")
+theme_override_font_sizes/font_size = 20
+text = "Pressione Space para sair!"
+
+[node name="TimerSaida" type="Timer" parent="." unique_id=1964088302]
+wait_time = 3.0

@@ -14,11 +14,15 @@ const MENOR_TEMPO_TROCA_MS = 30
 @export var	ultima_vida: AudioStream = AudioStream.new()
 @export var	morte_jogador: AudioStream = AudioStream.new()
 @export var	botoes: AudioStream = AudioStream.new()
+@export var barreira: AudioStream = AudioStream.new()
+@export var inimigo_bonus: AudioStream = AudioStream.new()
 @export var navegacao: AudioStream = AudioStream.new()
+@export var vitoria:AudioStream = AudioStream.new()
 
 var _opcoes: Array[AudioStreamPlayer] = []
 var _indices_bus: Dictionary = {}
 var _music_player: AudioStreamPlayer
+var _bonus_player: AudioStreamPlayer
 var _ui_player: AudioStreamPlayer
 var _player: AudioStreamPlayer
 var _ultimo_tocado_ms: Dictionary = {}
@@ -37,13 +41,16 @@ func _ready() -> void:
 	
 	_music_player = AudioStreamPlayer.new()
 	_music_player.bus = "Musica"
+	_bonus_player = AudioStreamPlayer.new()
+	_bonus_player.bus = "Musica"
 	_music_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	_ui_player = AudioStreamPlayer.new()
 	_ui_player.bus = "SFX"
 	_ui_player.process_mode = Node.PROCESS_MODE_ALWAYS
 	add_child(_music_player)
 	add_child(_ui_player)
-
+	add_child(_bonus_player)
+	
 func alterar_volume(bus: String, valor: float) -> void:
 	var index = _indices_bus.get(bus, -1)
 	if index == -1:
@@ -88,9 +95,20 @@ func tocar_ui(som: AudioStream) -> void:
 func tocar_musica(som: AudioStream):
 	if som == null:
 		return
+
 	_music_player.stop()
 	_music_player.stream = som
 	_music_player.play()
+
+func tocar_bonus(som: AudioStream):
+	if som == null:
+		return
+	_bonus_player.stop()
+	_bonus_player.stream = som
+	_bonus_player.play()
+
+func parar_bonus() -> void:
+	_bonus_player.stop()
 	
 func _escolher_player() -> AudioStreamPlayer:
 	var player_anciao = _opcoes[0]

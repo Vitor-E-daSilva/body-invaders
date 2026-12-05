@@ -1,10 +1,12 @@
 [gd_resource type="Theme" format=3 uid="uid://bt0v3xpw7d4qe"]
 
-[ext_resource type="Texture2D" uid="uid://mirqj68wxsfh" path="res://recursos/graficos/menu/botao.png" id="1_0l8er"]
-[ext_resource type="FontFile" uid="uid://d3a4prle3a1f0" path="res://recursos/graficos/fontes/BitPotionExt.ttf" id="1_rkh5j"]
+[ext_resource type="Texture2D" uid="uid://mirqj68wxsfh" path="res://recursos/graficos/menu/botao.png" id="1_vxd6v"]
+[ext_resource type="Texture2D" uid="uid://bbghyebcdskt3" path="res://recursos/graficos/menu/bola.png" id="2_q6hp8"]
+[ext_resource type="Texture2D" uid="uid://ilalbab0mrvb" path="res://recursos/graficos/menu/barra.png" id="3_r6e8c"]
+[ext_resource type="FontFile" uid="uid://d3a4prle3a1f0" path="res://recursos/graficos/fontes/BitPotionExt.ttf" id="4_aobnk"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rjrli"]
-texture = ExtResource("1_0l8er")
+texture = ExtResource("1_vxd6v")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0l8er"]
 content_margin_left = 4.0
@@ -44,7 +46,7 @@ content_margin_left = 2.0
 content_margin_top = 2.0
 content_margin_right = 2.0
 content_margin_bottom = 2.0
-texture = ExtResource("1_0l8er")
+texture = ExtResource("1_vxd6v")
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2kiq"]
 content_margin_left = 4.0
@@ -58,9 +60,16 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kk3b0"]
+texture = ExtResource("3_r6e8c")
+texture_margin_left = 5.0
+texture_margin_top = 8.0
+texture_margin_right = 5.0
+texture_margin_bottom = 8.0
+
 [resource]
-default_font = ExtResource("1_rkh5j")
-/icons/bg = ExtResource("1_0l8er")
+default_font = ExtResource("4_aobnk")
+/icons/bg = ExtResource("1_vxd6v")
 /styles/bg = SubResource("StyleBoxTexture_rjrli")
 Button/colors/font_color = Color(0.9882353, 1, 1, 1)
 Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
@@ -84,3 +93,6 @@ Button/styles/disabled = SubResource("StyleBoxFlat_0l8er")
 Button/styles/focus = SubResource("StyleBoxFlat_rjrli")
 Button/styles/normal = SubResource("StyleBoxTexture_0l8er")
 Button/styles/pressed = SubResource("StyleBoxFlat_a2kiq")
+HSlider/icons/grabber = ExtResource("2_q6hp8")
+HSlider/styles/grabber_area_highlight = null
+HSlider/styles/slider = SubResource("StyleBoxTexture_kk3b0")

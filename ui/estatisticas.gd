@@ -23,7 +23,7 @@ func _atualizar_estatisticas() -> void:
 	ondas.text = str("Ondas Derrotadas: ", Global.get_ondas_derrotadas())
 	niveis.text = str("Níveis Concluidos: ", Global.get_niveis_concluidos())
 	projeteis.text = str("Projéteis Destruidos: ", Global.get_projeteis_destruidos())
-	mortes.text = str("Mortes: ", Global.get_mortes())
+	mortes.text = str("Derrotas: ", Global.get_mortes())
 
 func _sair() -> void:
 	voltar.emit() 

@@ -12,6 +12,9 @@
 [ext_resource type="AudioStream" uid="uid://blsr03h1f0utm" path="res://recursos/som/9-botoes.mp3" id="9_mxook"]
 [ext_resource type="AudioStream" uid="uid://r07lc1p1s2yb" path="res://recursos/som/1-fase_arcade.mp3" id="10_ibrmn"]
 [ext_resource type="AudioStream" uid="uid://gal3pa204dwd" path="res://recursos/som/12 - troca de botao no menu.mp3" id="12_84ov3"]
+[ext_resource type="AudioStream" uid="uid://dhisdse1eic5c" path="res://recursos/som/10-barreira.mp3" id="12_ihy03"]
+[ext_resource type="AudioStream" uid="uid://btyuyx1upwjfw" path="res://recursos/som/11-bixo especial aparece e fica por 25 segs.mp3" id="13_kacrv"]
+[ext_resource type="AudioStream" uid="uid://bbr26bpg30eu3" path="res://recursos/som/13-vitoria.mp3" id="15_sldd5"]
 
 [node name="ControladorSom" type="Node2D" unique_id=1774083901]
 script = ExtResource("1_yplgn")
@@ -25,4 +28,7 @@ disparo_inimigo = ExtResource("6_ihy03")
 ultima_vida = ExtResource("7_kacrv")
 morte_jogador = ExtResource("8_sldd5")
 botoes = ExtResource("9_mxook")
+barreira = ExtResource("12_ihy03")
+inimigo_bonus = ExtResource("13_kacrv")
 navegacao = ExtResource("12_84ov3")
+vitoria = ExtResource("15_sldd5")
